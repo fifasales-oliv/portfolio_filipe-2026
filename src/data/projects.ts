@@ -132,4 +132,18 @@ export const projects: Project[] = [
       { src: "/images/work/logofolio/dojo.png", alt: "Dojo — leadership school logo presentation" },
     ],
   },
+  {
+    slug: "granulle",
+    title: "Granullê",
+    client: "Granullê",
+    year: "2025",
+    category: "Brand identity",
+    summary:
+      "Strategy and identity for a gourmet brigadeiro brand that treats every sweet as an edible jewel.",
+    description:
+      "Granullê entered a local market where every brigadeiro brand spoke to mothers planning children's parties. I mapped the competitors, positioned the brand as an edible jewel for grown-up taste and built the identity: a swash wordmark, a G symbol that takes a hand-engraved illustration for each occasion, a palette from rose pink to plum and packaging.",
+    role: ["Brand strategy", "Brand identity", "Illustration", "Packaging"],
+    image: "/images/work/granulle-thumb.jpg",
+    imageAlt: "Granullê wordmark in plum on a rose pink background",
+  },
 ];

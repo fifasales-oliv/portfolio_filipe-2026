@@ -55,4 +55,14 @@ export const workCards: WorkCard[] = [
     href: "/work/logofolio/",
     reel: logos.map(({ src, color }) => ({ src, color })),
   },
+  {
+    title: "Granullê",
+    category: "Brand identity",
+    image: "/images/work/granulle-thumb.jpg",
+    imageAlt: "Granullê wordmark in plum on a rose pink background",
+    aspect: "4 / 5",
+    width: 1600,
+    height: 2000,
+    href: "/work/granulle/",
+  },
 ];
