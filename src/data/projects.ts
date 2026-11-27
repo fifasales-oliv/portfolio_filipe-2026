@@ -21,6 +21,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "cortex-rebrand",
+    title: "Cortex Rebrand",
+    client: "Cortex",
+    year: "2025",
+    category: "Rebranding",
+    summary:
+      "A 22-year-old data company became one augmented intelligence brand — made for humans, powered by AI.",
+    description:
+      "Built with the branding agency Brand Gym: I managed the project inside Cortex, set the visual direction and led the implementation, from the website and values book to the office and every channel.",
+    role: ["Project leadership", "Visual direction", "Brand implementation", "Brand architecture"],
+    image: "/images/work/cortex-rebrand-thumb.jpg",
+    imageAlt: "The cortex logo in white over a deep violet field with a volumetric wave",
+  },
+  {
     slug: "cortex-summit",
     title: "Cortex Summit",
     client: "Cortex",

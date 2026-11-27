@@ -46,7 +46,8 @@ interface WorkTile {
   alt: string;
   title: string;
   note: string;
-  pill: string;
+  /** Small tag in the corner (not used for years). */
+  pill?: string;
   ratio: string;
   delay: number;
   /** Fast-cut logo reel that covers the still image once the tile is in view. */
@@ -55,12 +56,11 @@ interface WorkTile {
 
 const left: WorkTile[] = [
   {
-    href: "/work/cortex-summit/",
-    image: "/images/work/cortex-summit-thumb.jpg",
-    alt: "Cortex Summit coral symbol on a deep purple background",
-    title: "Cortex Summit",
-    note: "Identity for Brazil's largest AI and go-to-market event",
-    pill: "2026",
+    href: "/work/cortex-rebrand/",
+    image: "/images/work/cortex-rebrand-thumb.jpg",
+    alt: "The cortex logo in white over a deep violet field with a volumetric wave",
+    title: "Cortex Rebrand",
+    note: "One augmented intelligence brand, made for humans",
     ratio: "3 / 2",
     delay: 0,
   },
@@ -70,7 +70,6 @@ const left: WorkTile[] = [
     alt: "Don't Feed This Monster pink poster with an illustrated monster",
     title: "Don't Feed This Monster",
     note: "Campaign that cut plate waste by 30%",
-    pill: "2019",
     ratio: "1 / 1",
     delay: 90,
   },
@@ -80,7 +79,6 @@ const left: WorkTile[] = [
     alt: "Granullê wordmark in plum on a rose pink background",
     title: "Granullê",
     note: "Gourmet brigadeiros as edible jewels",
-    pill: "2025",
     ratio: "3 / 2",
     delay: 180,
   },
@@ -88,12 +86,20 @@ const left: WorkTile[] = [
 
 const right: WorkTile[] = [
   {
+    href: "/work/cortex-summit/",
+    image: "/images/work/cortex-summit-thumb.jpg",
+    alt: "Cortex Summit coral symbol on a deep purple background",
+    title: "Cortex Summit",
+    note: "Identity for Brazil's largest AI and go-to-market event",
+    ratio: "3 / 2",
+    delay: 90,
+  },
+  {
     href: "/work/tale-of-fire-and-history/",
     image: "/images/work/tale-of-fire-and-history.gif",
     alt: "Animated rocket launching over flames",
     title: "The Tale of Fire and History",
     note: "Film for fire prevention in Brazil",
-    pill: "2019",
     ratio: "3 / 2",
     delay: 180,
   },
@@ -103,7 +109,6 @@ const right: WorkTile[] = [
     alt: "Grid of brand logos from the logofolio collection",
     title: "Logofolio",
     note: "100+ identities built over 19 years",
-    pill: "Brand design",
     ratio: "3 / 2",
     delay: 270,
     reel: true,
@@ -118,7 +123,7 @@ const right: WorkTile[] = [
         <a data-card class:list={["tile", "tile--work", "tile--project", { "tile--reel": tile.reel }]} href={tile.href} style={`--ratio: ${tile.ratio}; --d: ${tile.delay}ms`}>
           <img src={tile.image} alt={tile.alt} width="1280" height="1600" loading="eager" decoding="async" />
           <span class="tile__scrim" aria-hidden="true"></span>
-          <span class="pill">{tile.pill}</span>
+          {tile.pill && <span class="pill">{tile.pill}</span>}
           <span class="tile__text">
             <strong>{tile.title}</strong>
             <span>{tile.note}</span>
@@ -233,7 +238,7 @@ const right: WorkTile[] = [
             </span>
           )}
           <span class="tile__scrim" aria-hidden="true"></span>
-          <span class="pill">{tile.pill}</span>
+          {tile.pill && <span class="pill">{tile.pill}</span>}
           <span class="tile__text">
             <strong>{tile.title}</strong>
             <span>{tile.note}</span>
@@ -471,6 +476,36 @@ const right: WorkTile[] = [
     font-size: 0.9375rem;
     line-height: 1.35;
     color: oklch(98% 0 0 / 88%);
+  }
+
+  /* Project tiles show only the image; title and note slide in on hover or keyboard focus.
+     Touch screens have no hover, so they keep the text visible. */
+  @media (hover: hover) and (pointer: fine) {
+    .tile--project .tile__scrim,
+    .tile--project .tile__text {
+      opacity: 0;
+      transition:
+        opacity var(--duration-base) var(--ease-out-quart),
+        transform var(--duration-base) var(--ease-out-quart);
+    }
+
+    .tile--project .tile__text {
+      transform: translateY(0.5rem);
+    }
+
+    .tile--project:hover .tile__scrim,
+    .tile--project:hover .tile__text,
+    .tile--project:focus-visible .tile__scrim,
+    .tile--project:focus-visible .tile__text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+    .tile--project .tile__text {
+      transform: none;
+    }
   }
 
   .pill {

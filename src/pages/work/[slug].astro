@@ -4,11 +4,11 @@ import Nav from "../../components/Nav.astro";
 import AboutContact from "../../components/AboutContact.astro";
 import { projects } from "../../data/projects";
 
-// "cortex-summit", "tale-of-fire-and-history", "dont-feed-this-monster", "logofolio" and "granulle" have their own bespoke pages;
+// "cortex-rebrand", "cortex-summit", "tale-of-fire-and-history", "dont-feed-this-monster", "logofolio" and "granulle" have their own bespoke pages;
 // they stay in the `projects` array only so the other case studies can still link to them
 // as their "next project", but they're excluded here to avoid duplicate routes.
 export function getStaticPaths() {
-  const bespokeSlugs = ["cortex-summit", "tale-of-fire-and-history", "dont-feed-this-monster", "logofolio", "granulle"];
+  const bespokeSlugs = ["cortex-rebrand", "cortex-summit", "tale-of-fire-and-history", "dont-feed-this-monster", "logofolio", "granulle"];
 
   return projects
     .filter((project) => !bespokeSlugs.includes(project.slug))

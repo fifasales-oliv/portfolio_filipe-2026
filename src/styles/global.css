@@ -258,3 +258,48 @@ button {
     animation: none;
   }
 }
+
+/* "Next project" banner with the next case's image behind it, tinted with the page's color
+   so the type stays legible. Pages set --next-bg (and optionally --next-tint) on the link. */
+.case__next--image {
+  --next-tint: var(--color-primary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-xl);
+}
+
+.case__next--image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--next-bg) center / cover no-repeat;
+  transition: transform var(--duration-choreo) var(--ease-out-expo);
+}
+
+.case__next--image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--next-tint) 0%,
+    color-mix(in oklch, var(--next-tint) 88%, transparent) 30%,
+    color-mix(in oklch, var(--next-tint) 45%, transparent) 70%,
+    color-mix(in oklch, var(--next-tint) 25%, transparent) 100%
+  );
+}
+
+.case__next--image:hover::before,
+.case__next--image:focus-visible::before {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case__next--image::before {
+    transition: none;
+  }
+}
+

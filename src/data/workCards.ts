@@ -15,6 +15,16 @@ export interface WorkCard {
 
 export const workCards: WorkCard[] = [
   {
+    title: "Cortex Rebrand",
+    category: "Rebranding",
+    image: "/images/work/cortex-rebrand-thumb.jpg",
+    imageAlt: "The cortex logo in white over a deep violet field with a volumetric wave",
+    aspect: "4 / 5",
+    width: 1600,
+    height: 1067,
+    href: "/work/cortex-rebrand/",
+  },
+  {
     title: "Cortex Summit",
     category: "Brand identity",
     image: "/images/work/cortex-summit-thumb.jpg",

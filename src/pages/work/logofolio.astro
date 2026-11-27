@@ -69,12 +69,13 @@ const next = projects[(projects.indexOf(project) + 1) % projects.length];
         <p class="prose lf__description" data-reveal>{project.description}</p>
       </div>
 
-      <div class="container lf__next">
-        <a class="lf__next-link" href={`/work/${next.slug}/`}>
-          <span class="lf__next-label">Next project</span>
-          <span class="lf__next-title">{next.title}</span>
-        </a>
-      </div>
+      <a class="case__next case__next--image" href={`/work/${next.slug}/`} style={`--next-bg: url(${next.image})`}>
+        <div class="container case__next-inner">
+          <span class="case__next-label">Next project</span>
+          <span class="case__next-title">{next.title}</span>
+          <span class="case__next-category">{next.category} →</span>
+        </div>
+      </a>
     </article>
 
     <AboutContact />
@@ -426,33 +427,37 @@ const next = projects[(projects.indexOf(project) + 1) % projects.length];
     color: var(--color-muted);
   }
 
-  .lf__next {
-    border-top: 1px solid var(--color-border);
-    padding-block: var(--space-2xl);
+  .case__next {
+    display: block;
+    background: var(--color-primary);
   }
 
-  .lf__next-link {
+  .case__next-inner {
+    padding-block: var(--space-2xl);
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    transition: color var(--duration-fast) var(--ease-out-quart);
   }
 
-  .lf__next-link:hover,
-  .lf__next-link:focus-visible {
-    color: var(--color-primary);
-  }
-
-  .lf__next-label {
+  .case__next-label {
     font-size: var(--text-label);
-    color: var(--color-muted);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: oklch(98% 0 0 / 75%);
   }
 
-  .lf__next-title {
+  .case__next-title {
     font-family: var(--font-display);
     font-size: var(--text-headline);
+    line-height: var(--leading-headline);
     text-transform: uppercase;
     letter-spacing: var(--tracking-display);
+    color: oklch(98% 0 0);
+  }
+
+  .case__next-category {
+    font-size: var(--text-label);
+    color: oklch(98% 0 0 / 80%);
   }
 
   /* ---------- Lightbox ---------- */
