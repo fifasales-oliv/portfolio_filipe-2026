@@ -29,12 +29,26 @@ const brain = [
   { label: "Voice", text: "An expert who delivers, personally connected, interesting and interested." },
 ];
 
+// Brand architecture: where Cortex sits on the brand relationship spectrum, then the family tree.
+const spectrum = [
+  { label: "House of brands", note: "Unrelated names" },
+  { label: "Endorsed brands", note: "“by Cortex”" },
+  { label: "Sub-brands", note: "Two names share the lead" },
+];
+
 // Product logos: the Cortex wordmark with the product name beneath, aligned right.
 const products = [
-  { bg: "violet", wide: true, src: `${base}/products/brand-white.svg`, alt: "cortex Brand logo in white on Cortex Violet" },
-  { bg: "dark", src: `${base}/products/growth-white.svg`, alt: "cortex Growth logo in white on Violet Dark" },
-  { bg: "white", src: `${base}/products/reach-color.svg`, alt: "cortex Reach logo in violet on white" },
-  { bg: "wave", wide: true, src: `${base}/products/geofusion-white.svg`, alt: "cortex Geofusion logo in white over a volumetric violet wave" },
+  { bg: "violet", wide: true, src: `${base}/products/brand-white.svg`, alt: "cortex Brand logo in white on Cortex Violet", audience: "Communication, PR and reputation" },
+  { bg: "dark", src: `${base}/products/growth-white.svg`, alt: "cortex Growth logo in white on Violet Dark", audience: "B2B sales teams" },
+  { bg: "white", src: `${base}/products/reach-color.svg`, alt: "cortex Reach logo in violet on white", audience: "Consumer goods industry, field sales" },
+  { bg: "wave", wide: true, src: `${base}/products/geofusion-white.svg`, alt: "cortex Geofusion logo in white over a volumetric violet wave", audience: "Retail and franchise expansion" },
+];
+
+const initiatives = [
+  { name: "Summit", role: "Annual event" },
+  { name: "Academy", role: "Education" },
+  { name: "Talks", role: "Content" },
+  { name: "Community", role: "Community" },
 ];
 
 // Logo color fit, rebuilt as separate tiles: violet first, the other backgrounds when violet isn't possible.
@@ -295,28 +309,79 @@ const pillRows = [
       </div>
 
       <!-- Architecture -->
-      <section class="container cx-block cx-block--stack" aria-labelledby="cx-arch-heading">
-        <div class="cx-block__text" data-reveal data-reveal-group="cx-arch">
-          <h2 id="cx-arch-heading" class="case__section-heading">One masterbrand</h2>
-          <p class="prose case__section-body">
-            Instead of four logos competing for attention, every offer now signs under the Cortex
-            wordmark. The product name sits beneath it, aligned right, at one third of the x-height — Brand,
-            Growth, Reach and Geofusion read as parts of one intelligence, not separate companies.
-          </p>
+      <section class="container cx-arch" aria-labelledby="cx-arch-heading">
+        <div class="cx-arch__intro" data-reveal data-reveal-group="cx-arch">
+          <h2 id="cx-arch-heading" class="case__section-heading">One masterbrand, two ways to belong</h2>
+          <div class="prose case__section-body">
+            <p>
+              Cortex became a branded house. Brand, Growth, Reach and Geofusion stopped being four logos competing
+              for attention and became four names under one wordmark. The product name sits beneath it, aligned
+              right, and the colour per offer is gone. What tells the products apart is what they do, not how they look.
+            </p>
+            <p>
+              Around the products sits a second ring: the Summit, Academy, Talks and Community. They get a derived
+              identity. They keep the logo, the green connector, REM and the voice, and may add a palette and key
+              visual of their own.
+            </p>
+          </div>
         </div>
-        <ul class="cx-fit cx-products" aria-label="Product logos under the Cortex masterbrand">
-          {products.map((tile, i) => (
-            <li
-              class:list={["cx-fit__tile", `cx-fit__tile--${tile.bg}`, { "cx-fit__tile--wide": tile.wide }]}
-              data-card
-              data-reveal
-              data-reveal-group="cx-arch-grid"
-              data-reveal-delay={i * 70}
-            >
-              <img class="cx-products__logo" src={tile.src} alt={tile.alt} loading="lazy" decoding="async" />
-            </li>
-          ))}
-        </ul>
+
+        <figure class="cx-arch__panel" data-reveal data-reveal-group="cx-arch-panel">
+          <p class="cx-arch__cap"><b>Where Cortex sits.</b> The brand relationship spectrum, from separate brands to a single one.</p>
+          <div class="cx-spec">
+            {spectrum.map((seg) => (
+              <div class="cx-spec__seg">{seg.label}<small>{seg.note}</small></div>
+            ))}
+            <div class="cx-spec__seg cx-spec__seg--on">
+              Branded house<small>One brand leads everything</small>
+              <div class="cx-spec__pins">
+                <div class="cx-spec__pin"><strong>Initiatives</strong>Different identity, same family</div>
+                <div class="cx-spec__pin"><strong>Products</strong>Same identity, different name</div>
+              </div>
+            </div>
+          </div>
+          <div class="cx-spec__axis" aria-hidden="true"><span>← more separate</span><span>more unified →</span></div>
+
+          <hr class="cx-arch__divider" />
+
+          <p class="cx-arch__cap"><b>The family.</b> Everything signs as “Cortex + name”.</p>
+          <div class="cx-tree__root">
+            <img src={`${base}/logo/logo-white-green.svg`} alt="cortex logo in white with the green connector" loading="lazy" decoding="async" />
+            <span>Masterbrand: augmented intelligence for go-to-market</span>
+          </div>
+          <div class="cx-tree__stem" aria-hidden="true"></div>
+          <div class="cx-tree__branches">
+            <div class="cx-tree__branch">
+              <p class="cx-tree__kicker">Products</p>
+              <h3 class="cx-tree__title">Same identity</h3>
+              <p class="cx-tree__desc">One palette, one lockup. Only the name changes.</p>
+              <ul class="cx-fit cx-products" aria-label="Product logos under the Cortex masterbrand">
+                {products.map((tile, i) => (
+                  <li
+                    class:list={["cx-fit__tile", `cx-fit__tile--${tile.bg}`, { "cx-fit__tile--wide": tile.wide }]}
+                    data-card
+                    data-reveal
+                    data-reveal-group="cx-arch-grid"
+                    data-reveal-delay={i * 70}
+                  >
+                    <img class="cx-products__logo" src={tile.src} alt={tile.alt} loading="lazy" decoding="async" />
+                    <span class="cx-products__audience">{tile.audience}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="cx-tree__branch">
+              <p class="cx-tree__kicker">Initiatives</p>
+              <h3 class="cx-tree__title">Derived identity</h3>
+              <p class="cx-tree__desc">Same lockup and voice, with room for a palette and key visual of their own.</p>
+              <ul class="cx-inits">
+                {initiatives.map((item) => (
+                  <li><b>{item.name}</b><span>{item.role}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </figure>
       </section>
 
       <!-- Instagram -->
@@ -948,6 +1013,306 @@ const pillRows = [
   .cx-products__logo {
     width: min(100%, clamp(180px, 19vw, 270px));
     height: auto;
+  }
+
+  /* ---------- Brand architecture ---------- */
+
+  .cx-arch {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-4xl);
+  }
+
+  .cx-arch__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-2xl);
+  }
+
+  .cx-arch__intro .case__section-heading {
+    margin: 0;
+  }
+
+  .cx-arch__intro p {
+    margin: 0 0 var(--space-sm);
+  }
+
+  .cx-arch__panel {
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: clamp(12px, 1.6vw, 20px);
+    background: var(--cx-violet-dark);
+    color: #fff;
+    font-family: var(--cx-font);
+  }
+
+  .cx-arch__cap {
+    margin: 0 0 var(--space-md);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    color: var(--cx-gray);
+  }
+
+  .cx-arch__cap b {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .cx-arch__divider {
+    height: 1px;
+    margin: clamp(2.5rem, 6vw, 5rem) 0;
+    border: 0;
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .cx-spec {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
+    gap: 4px;
+  }
+
+  .cx-spec__seg {
+    padding-top: var(--space-xs);
+    border-top: 2px solid rgb(255 255 255 / 25%);
+    font-size: 0.9375rem;
+    color: rgb(255 255 255 / 55%);
+  }
+
+  .cx-spec__seg small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8125rem;
+  }
+
+  .cx-spec__seg--on {
+    border-top-color: var(--cx-green);
+    color: #fff;
+  }
+
+  .cx-spec__pins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  .cx-spec__pin {
+    padding: 4px 0 4px var(--space-xs);
+    border-left: 2px solid var(--cx-green);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--cx-gray);
+  }
+
+  .cx-spec__pin strong {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .cx-spec__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 50%);
+  }
+
+  .cx-tree__root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cx-tree__root img {
+    width: clamp(160px, 22vw, 240px);
+    height: auto;
+  }
+
+  .cx-tree__root span {
+    margin-top: var(--space-xs);
+    font-size: 0.875rem;
+    color: var(--cx-gray);
+  }
+
+  .cx-tree__stem {
+    width: 2px;
+    height: 40px;
+    margin: var(--space-md) auto 0;
+    background: var(--cx-green);
+  }
+
+  .cx-tree__branches {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-sm) var(--space-lg);
+    padding-top: 28px;
+    border-top: 2px solid var(--cx-green);
+  }
+
+  .cx-tree__branch {
+    position: relative;
+  }
+
+  .cx-tree__branch::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cx-green);
+    transform: translate(-3.5px, -3.5px);
+  }
+
+  .cx-tree__kicker {
+    margin: 0 0 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cx-green);
+  }
+
+  .cx-tree__title {
+    margin: 0 0 4px;
+    font-family: var(--cx-font);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .cx-tree__desc {
+    max-width: 46ch;
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--cx-gray);
+  }
+
+  .cx-arch .cx-products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .cx-arch .cx-fit__tile {
+    position: relative;
+    grid-column: span 2;
+    aspect-ratio: auto;
+    min-height: clamp(180px, 18vw, 240px);
+    padding: var(--space-md) var(--space-md) 3rem;
+  }
+
+  .cx-arch .cx-fit__tile--wide {
+    grid-column: span 3;
+  }
+
+  .cx-arch .cx-fit__tile--dark {
+    background: #1a0d24;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  }
+
+  .cx-arch .cx-products__logo {
+    width: min(84%, 220px);
+  }
+
+  .cx-arch .cx-fit__tile--wide .cx-products__logo {
+    width: min(60%, 260px);
+  }
+
+  .cx-products__audience {
+    position: absolute;
+    right: var(--space-md);
+    bottom: var(--space-sm);
+    left: var(--space-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--cx-gray);
+  }
+
+  .cx-fit__tile--white .cx-products__audience {
+    color: #6b5a70;
+  }
+
+  .cx-inits {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cx-inits li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: var(--radius-md);
+  }
+
+  .cx-inits b {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .cx-inits span {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--cx-gray);
+    text-align: right;
+  }
+
+  @media (max-width: 56rem) {
+    .cx-arch__intro,
+    .cx-tree__branches {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cx-tree__branches {
+      gap: var(--space-2xl);
+    }
+
+    .cx-tree__branch + .cx-tree__branch {
+      padding-top: 28px;
+      border-top: 2px solid var(--cx-green);
+    }
+
+    .cx-tree__branch + .cx-tree__branch::before {
+      top: -2px;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .cx-spec {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cx-spec__seg--on {
+      grid-column: 1 / -1;
+    }
+
+    .cx-spec__pins {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-arch .cx-products {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-arch .cx-products .cx-fit__tile {
+      grid-column: auto;
+      aspect-ratio: auto;
+      min-height: 180px;
+    }
+
+    .cx-arch .cx-fit__tile--wide .cx-products__logo {
+      width: min(84%, 220px);
+    }
   }
 
   /* Instagram mockup */
