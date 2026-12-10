@@ -1,4 +1,14 @@
 ---
+import { getLang, localize, localizePath } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const t = localize({
+  alt: {
+    en: "Filipe Sales sitting on a chair in a studio, in front of a wall covered in hand-drawn doodles",
+    pt: "Filipe Sales sentado numa cadeira em um estúdio, diante de uma parede coberta de desenhos à mão",
+  },
+  cta: { en: "See the work", pt: "Ver os projetos" },
+}, lang);
 ---
 
 <section class="hero" id="top">
@@ -7,7 +17,7 @@
       <img
         class="hero__image"
         src="/images/home/hero.jpg"
-        alt="Filipe Sales sitting on a chair in a studio, in front of a wall covered in hand-drawn doodles"
+        alt={t.alt}
         loading="eager"
         decoding="async"
         width="2400"
@@ -16,8 +26,8 @@
     </div>
 
     <div class="hero__action" data-reveal data-reveal-group="hero" data-reveal-delay="140">
-      <a class="hero__cta" href="/#work">
-        See the work
+      <a class="hero__cta" href={localizePath("/#work", lang)}>
+        {t.cta}
         <span class="hero__cta-arrow" aria-hidden="true">→</span>
       </a>
     </div>

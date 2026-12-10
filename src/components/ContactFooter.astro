@@ -1,21 +1,30 @@
 ---
+import { getLang, localize } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
 const year = new Date().getFullYear();
+const t = localize({
+  location: { en: "Location", pt: "Local" },
+  country: { en: "Brazil", pt: "Brasil" },
+  contact: { en: "Contact", pt: "Contato" },
+  social: { en: "Social", pt: "Redes" },
+}, lang);
 ---
 
 <footer class="footer">
   <div class="container footer__top">
     <div class="footer__group">
       <div class="footer__col">
-        <span class="footer__label">Location</span>
-        <span class="footer__value">Brazil</span>
+        <span class="footer__label">{t.location}</span>
+        <span class="footer__value">{t.country}</span>
       </div>
       <div class="footer__col">
-        <span class="footer__label">Contact</span>
+        <span class="footer__label">{t.contact}</span>
         <a class="footer__value" href="mailto:oi@filipesales.com.br">oi@filipesales.com.br</a>
       </div>
     </div>
     <div class="footer__col">
-      <span class="footer__label">Social</span>
+      <span class="footer__label">{t.social}</span>
       <a
         class="footer__value"
         href="https://www.linkedin.com/in/filipesales/"

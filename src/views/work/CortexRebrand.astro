@@ -1,0 +1,2272 @@
+---
+// Cortex Rebrand case study, shared by /work/cortex-rebrand/ and /pt/work/cortex-rebrand/.
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import ContactFooter from "../../components/ContactFooter.astro";
+import { localize, localizePath, useTranslations, type Lang } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = useTranslations(lang);
+const link = (path: string) => localizePath(path, lang);
+
+const base = "/images/work/cortex-rebrand";
+
+const t = localize({
+  title: { en: "Cortex Rebrand — Filipe Sales", pt: "Rebranding da Cortex — Filipe Sales" },
+  description: {
+    en: "The rebrand of Cortex: one augmented intelligence brand, made for humans and powered by AI, carried from strategy to every touchpoint.",
+    pt: "O rebranding da Cortex: uma só marca de inteligência aumentada, made for humans, powered by AI, levada da estratégia a todos os pontos de contato.",
+  },
+  crumb: { en: "Cortex Rebrand", pt: "Rebranding da Cortex" },
+  meta: { en: "Rebranding — 2025", pt: "Rebranding — 2025" },
+  heading: { en: "Cortex<br />Rebrand", pt: "Rebranding<br />da Cortex" },
+  tagline: { en: "Brand strategy and identity for Cortex", pt: "Estratégia e identidade de marca para a Cortex" },
+  summary: {
+    en: "A 22-year-old data company became one augmented intelligence brand — made for humans, powered by AI — and I took it from the strategy deck to every place Cortex shows up.",
+    pt: "Uma empresa de dados com 22 anos de estrada virou uma só marca de inteligência aumentada — made for humans, powered by AI — e eu a levei da apresentação de estratégia a todos os lugares onde a Cortex aparece.",
+  },
+  heroAlt: {
+    en: "The cortex wordmark and symbol in white over a deep violet field with a volumetric wave",
+    pt: "O logotipo e o símbolo da cortex em branco sobre um fundo violeta profundo com uma onda volumétrica",
+  },
+  positioning: { en: "The positioning", pt: "O posicionamento" },
+  positioningLead: {
+    en: "An augmented intelligence company, specialised in <em>go-to-market</em>.",
+    pt: "Uma empresa de inteligência aumentada, especialista em <em>go-to-market</em>.",
+  },
+  positioningBody: {
+    en: "Human intelligence and artificial intelligence, working together to accelerate the growth of companies. Not just a tool: a team, its own methodology and a community around it.",
+    pt: "Inteligência humana e inteligência artificial trabalhando juntas para acelerar o crescimento das empresas. Não só uma ferramenta: um time, uma metodologia própria e uma comunidade em volta.",
+  },
+  symbol: { en: "The symbol", pt: "O símbolo" },
+  symbolBody: {
+    en: "The symbol joins an asterisk, a plus and an ×, a sign of exponential growth and repetition, halfway between geometric and organic. Its centre borrows from neural connections and sets the diagonal that runs through the whole system — in the gradient, the graphics, even the direction people look in photos.",
+    pt: "O símbolo une um asterisco, um sinal de mais e um ×, sinal de crescimento exponencial e de repetição, a meio caminho entre o geométrico e o orgânico. O centro se inspira nas conexões neurais e define a diagonal que atravessa todo o sistema — no degradê, nos grafismos e até na direção do olhar das pessoas nas fotos.",
+  },
+  motionLabel: {
+    en: "Motion logo: the symbol's parts spin into place, the wordmark appears and the tagline settles beneath it",
+    pt: "Logo animado: as partes do símbolo giram até se encaixar, o logotipo aparece e a tagline se acomoda embaixo",
+  },
+  colorFitLabel: { en: "Logo color applications", pt: "Aplicações do logo em cores" },
+  archHeading: { en: "One masterbrand, two ways to belong", pt: "Uma marca-mãe, dois jeitos de pertencer" },
+  archBody: [
+    {
+      en: "Cortex became a branded house. Brand, Growth, Reach and Geofusion stopped being four logos competing for attention and became four names under one wordmark. The product name sits beneath it, aligned right, and the colour per offer is gone. What tells the products apart is what they do, not how they look.",
+      pt: "A Cortex virou uma marca monolítica. Brand, Growth, Reach e Geofusion deixaram de ser quatro logos disputando atenção e viraram quatro nomes sob um só logotipo. O nome do produto fica embaixo, alinhado à direita, e a cor por oferta deixou de existir. O que diferencia os produtos é o que eles fazem, não a aparência.",
+    },
+    {
+      en: "Around the products sits a second ring: the Summit, Academy, Talks and Community. They get a derived identity. They keep the logo, the green connector, REM and the voice, and may add a palette and key visual of their own.",
+      pt: "Em volta dos produtos fica um segundo anel: Summit, Academy, Talks e Community. Eles ganham uma identidade derivada: mantêm o logo, o conector verde, a fonte REM e a voz, e podem somar paleta e key visual próprios.",
+    },
+  ],
+  whereCap: {
+    en: "<b>Where Cortex sits.</b> The brand relationship spectrum, from separate brands to a single one.",
+    pt: "<b>Onde a Cortex está.</b> O espectro de relação entre marcas, de marcas separadas a uma marca única.",
+  },
+  brandedHouse: { en: "Branded house", pt: "Marca monolítica" },
+  brandedHouseNote: { en: "One brand leads everything", pt: "Uma marca lidera tudo" },
+  initiatives: { en: "Initiatives", pt: "Iniciativas" },
+  initiativesPin: { en: "Different identity, same family", pt: "Identidade diferente, mesma família" },
+  products: { en: "Products", pt: "Produtos" },
+  productsPin: { en: "Same identity, different name", pt: "Mesma identidade, nome diferente" },
+  moreSeparate: { en: "← more separate", pt: "← mais separadas" },
+  moreUnified: { en: "more unified →", pt: "mais unificadas →" },
+  familyCap: {
+    en: "<b>The family.</b> Everything signs as “Cortex + name”.",
+    pt: "<b>A família.</b> Tudo assina como “Cortex + nome”.",
+  },
+  rootAlt: { en: "cortex logo in white with the green connector", pt: "Logo da cortex em branco com o conector verde" },
+  root: { en: "Masterbrand: augmented intelligence for go-to-market", pt: "Marca-mãe: inteligência aumentada para go-to-market" },
+  sameIdentity: { en: "Same identity", pt: "Mesma identidade" },
+  sameIdentityDesc: { en: "One palette, one lockup. Only the name changes.", pt: "Uma paleta, uma assinatura. Só muda o nome." },
+  productLogos: { en: "Product logos under the Cortex masterbrand", pt: "Logos dos produtos sob a marca-mãe Cortex" },
+  derivedIdentity: { en: "Derived identity", pt: "Identidade derivada" },
+  derivedIdentityDesc: {
+    en: "Same lockup and voice, with room for a palette and key visual of their own.",
+    pt: "Mesma assinatura e mesma voz, com espaço para paleta e key visual próprios.",
+  },
+  igLabel: { en: "Cortex on Instagram", pt: "A Cortex no Instagram" },
+  verified: { en: "Verified", pt: "Verificado" },
+  avatarAlt: {
+    en: "becortex profile picture: the white Cortex symbol on violet",
+    pt: "Foto de perfil do becortex: o símbolo da Cortex em branco sobre violeta",
+  },
+  highlights: { en: "Story highlights", pt: "Destaques dos stories" },
+  latestPosts: { en: "Latest posts", pt: "Últimas publicações" },
+  pinned: { en: "Pinned", pt: "Fixado" },
+  reel: { en: "Reel", pt: "Reel" },
+  carousel: { en: "Carousel", pt: "Carrossel" },
+  film: { en: "Positioning film", pt: "Filme de posicionamento" },
+  inTheWorld: { en: "In the world", pt: "Na prática" },
+  videoAdAlt: {
+    en: "Video ad: Dedicada a quem lidera. Potencializada por quem domina crescimento.",
+    pt: "Anúncio em vídeo: Dedicada a quem lidera. Potencializada por quem domina crescimento.",
+  },
+  displayTimeAlt: {
+    en: "Display ad: O que seu time faria com o dobro de inteligência?",
+    pt: "Anúncio de display: O que seu time faria com o dobro de inteligência?",
+  },
+  displayLeadAlt: {
+    en: "Display ad: Você está liderando o mercado ou apenas reagindo a ele?",
+    pt: "Anúncio de display: Você está liderando o mercado ou apenas reagindo a ele?",
+  },
+  googleCaption: { en: "Google Display and YouTube", pt: "Google Display e YouTube" },
+  resultsLead: {
+    en: "The new brand became the foundation for everything after it — the website, the values book, the office and the identity of",
+    pt: "A nova marca virou a base de tudo o que veio depois — o site, o livro de valores, o escritório e a identidade do",
+  },
+  nextCategory: { en: "Brand identity →", pt: "Identidade de marca →" },
+}, lang);
+
+const tags = localize([
+  { en: "Project leadership", pt: "Liderança do projeto" },
+  { en: "Visual direction", pt: "Direção visual" },
+  { en: "Brand implementation", pt: "Implantação da marca" },
+  { en: "Brand architecture", pt: "Arquitetura de marca" },
+], lang);
+
+const sections = localize([
+  {
+    heading: { en: "The context", pt: "O contexto" },
+    body: {
+      en: "Cortex was born inside a university 22 years ago, founded by engineers and built on machine learning long before AI was a buzzword. Over time it became a multiproduct company — Brand, Growth, Reach and, after the merger with Geofusion, location intelligence — serving companies from industry to retail. The brand hadn't kept pace: positioning, messaging, visual identity and offer architecture all had to be rethought together.",
+      pt: "A Cortex nasceu dentro de uma universidade há 22 anos, fundada por engenheiros e construída sobre machine learning muito antes de IA virar moda. Com o tempo, virou uma empresa multiproduto — Brand, Growth, Reach e, depois da fusão com a Geofusion, inteligência geográfica — atendendo da indústria ao varejo. A marca não tinha acompanhado esse ritmo: posicionamento, mensagem, identidade visual e arquitetura de ofertas precisavam ser repensados juntos.",
+    },
+  },
+  {
+    heading: { en: "The challenge", pt: "O desafio" },
+    body: {
+      en: "Turn a technical, multiproduct company into one brand people connect with. Even in B2B, Cortex speaks to people: C-level leaders pressured to modernise with AI without losing control of their data, and the managers who need numbers they can trust and defend internally. The new brand had to sound expert without sounding cold.",
+      pt: "Transformar uma empresa técnica e multiproduto em uma só marca com a qual as pessoas se conectam. Mesmo no B2B, a Cortex fala com pessoas: líderes C-level pressionados a se modernizar com IA sem perder o controle dos próprios dados, e gestores que precisam de números confiáveis para defender internamente. A nova marca tinha que soar especialista sem soar fria.",
+    },
+  },
+  {
+    heading: { en: "My role", pt: "Meu papel" },
+    body: {
+      en: "The strategy and identity were developed with the branding agency Brand Gym. Inside Cortex, I managed the project, set the visual direction with the agency and led the implementation. Today my Branding & Design team updates and manages the brand guide, and has taken it from the strategy deck to the website, presentations, social, the values book, the office walls and every channel the company speaks through.",
+      pt: "A estratégia e a identidade foram desenvolvidas com a consultoria de branding Brand Gym. Dentro da Cortex, geri o projeto, defini a direção visual com a consultoria e liderei a implantação. Hoje meu time de Branding & Design atualiza e cuida do guia de marca, e já o levou da apresentação de estratégia ao site, às apresentações, às redes sociais, ao livro de valores, às paredes do escritório e a todos os canais em que a empresa fala.",
+    },
+  },
+], lang);
+
+const brain = localize([
+  { label: { en: "Purpose", pt: "Propósito" }, text: { en: "Fuel the systemic growth of people and companies.", pt: "Impulsionar o crescimento sistêmico de pessoas e empresas." } },
+  { label: { en: "Essence", pt: "Essência" }, text: { en: "Intelligence and innovation made by people, for people.", pt: "Inteligência e inovação feitas por pessoas, para pessoas." } },
+  {
+    label: { en: "Archetypes", pt: "Arquétipos" },
+    text: {
+      en: "The Sage, for data, method and authority. The Lover, for craft, community and connection.",
+      pt: "O Sábio, pelos dados, pelo método e pela autoridade. O Amante, pelo cuidado, pela comunidade e pela conexão.",
+    },
+  },
+  {
+    label: { en: "Voice", pt: "Voz" },
+    text: {
+      en: "An expert who delivers, personally connected, interesting and interested.",
+      pt: "Um especialista que entrega, próximo das pessoas, interessante e interessado.",
+    },
+  },
+], lang);
+
+// Brand architecture: where Cortex sits on the brand relationship spectrum, then the family tree.
+const spectrum = localize([
+  { label: { en: "House of brands", pt: "Marcas independentes" }, note: { en: "Unrelated names", pt: "Nomes sem relação entre si" } },
+  { label: { en: "Endorsed brands", pt: "Marcas endossadas" }, note: "“by Cortex”" },
+  { label: { en: "Sub-brands", pt: "Submarcas" }, note: { en: "Two names share the lead", pt: "Dois nomes dividem o protagonismo" } },
+], lang);
+
+// Product logos: the Cortex wordmark with the product name beneath, aligned right.
+const products = localize([
+  {
+    bg: "violet",
+    wide: true,
+    src: `${base}/products/brand-white.svg`,
+    alt: { en: "cortex Brand logo in white on Cortex Violet", pt: "Logo do cortex Brand em branco sobre o Violeta Cortex" },
+    audience: { en: "Communication, PR and reputation", pt: "Comunicação, RP e reputação" },
+  },
+  {
+    bg: "dark",
+    src: `${base}/products/growth-white.svg`,
+    alt: { en: "cortex Growth logo in white on Violet Dark", pt: "Logo do cortex Growth em branco sobre o Violeta Escuro" },
+    audience: { en: "B2B sales teams", pt: "Times de vendas B2B" },
+  },
+  {
+    bg: "white",
+    src: `${base}/products/reach-color.svg`,
+    alt: { en: "cortex Reach logo in violet on white", pt: "Logo do cortex Reach em violeta sobre branco" },
+    audience: { en: "Consumer goods industry, field sales", pt: "Indústria de bens de consumo e vendas em campo" },
+  },
+  {
+    bg: "wave",
+    wide: true,
+    src: `${base}/products/geofusion-white.svg`,
+    alt: { en: "cortex Geofusion logo in white over a volumetric violet wave", pt: "Logo do cortex Geofusion em branco sobre uma onda violeta volumétrica" },
+    audience: { en: "Retail and franchise expansion", pt: "Expansão de varejo e franquias" },
+  },
+], lang);
+
+const initiatives = localize([
+  { name: "Summit", role: { en: "Annual event", pt: "Evento anual" } },
+  { name: "Academy", role: { en: "Education", pt: "Educação" } },
+  { name: "Talks", role: { en: "Content", pt: "Conteúdo" } },
+  { name: "Community", role: { en: "Community", pt: "Comunidade" } },
+], lang);
+
+// Logo color fit, rebuilt as separate tiles: violet first, the other backgrounds when violet isn't possible.
+const colorFit = localize([
+  { bg: "violet", wide: true, src: `${base}/logo/logo-white-green.svg`, alt: { en: "Full logo in white on Cortex Violet", pt: "Logo completo em branco sobre o Violeta Cortex" } },
+  { bg: "white", src: `${base}/logo/symbol-color.svg`, alt: { en: "Symbol in violet and tech green on white", pt: "Símbolo em violeta e verde tech sobre branco" }, symbol: true },
+  { bg: "dark", src: `${base}/logo/symbol-white-green.svg`, alt: { en: "Symbol in white on Violet Dark", pt: "Símbolo em branco sobre o Violeta Escuro" }, symbol: true },
+  { bg: "wave", src: `${base}/logo/logo-white-green.svg`, alt: { en: "Full logo in white over a volumetric violet wave", pt: "Logo completo em branco sobre uma onda violeta volumétrica" } },
+  { bg: "dark", src: `${base}/logo/logo-white-green.svg`, alt: { en: "Full logo in white on Violet Dark", pt: "Logo completo em branco sobre o Violeta Escuro" } },
+  { bg: "violet", src: `${base}/logo/symbol-white-green.svg`, alt: { en: "Symbol in white on Cortex Violet", pt: "Símbolo em branco sobre o Violeta Cortex" }, symbol: true },
+  { bg: "white", wide: true, src: `${base}/logo/logo-color.svg`, alt: { en: "Full logo in violet and tech green on white", pt: "Logo completo em violeta e verde tech sobre branco" } },
+], lang);
+
+// Instagram mockup: the public @becortex profile as it looked in November 2026.
+const ig = `${base}/instagram`;
+const igHighlights = [
+  { label: "Made for Hu…", src: `${ig}/hl-1.jpg` },
+  { label: "Summit’26", src: `${ig}/hl-2.jpg` },
+  { label: "Summit’25", src: `${ig}/hl-3.jpg` },
+  { label: "Cortex Talks", src: `${ig}/hl-4.jpg` },
+  { label: "Brand", src: `${ig}/hl-5.jpg` },
+  { label: "Reach", src: `${ig}/hl-6.jpg` },
+  { label: "Growth", src: `${ig}/hl-7.jpg` },
+  { label: "Geofusion", src: `${ig}/hl-8.jpg` },
+];
+const igPosts = localize([
+  { n: "01", reel: true, pinned: true, alt: "Reel: Cortex Summit, o potencial humano expandido por times agênticos" },
+  { n: "02", reel: true, pinned: true, alt: { en: "Reel: the cortex logo over violet spheres", pt: "Reel: o logo da cortex sobre esferas violeta" } },
+  { n: "03", alt: { en: "Carousel: 99% das áreas de comunicação já usam IA", pt: "Carrossel: 99% das áreas de comunicação já usam IA" } },
+  { n: "04", reel: true, alt: "Reel: O que nossos agentes podem fazer por uma empresa?" },
+  { n: "05", reel: true, alt: { en: "Reel: Cortex Community panel on data culture in communication", pt: "Reel: painel do Cortex Community sobre cultura de dados na comunicação" } },
+  { n: "06", alt: { en: "Cortex Summit audience: com certeza somos feitos de…", pt: "Plateia do Cortex Summit: com certeza somos feitos de…" } },
+  { n: "07", alt: { en: "Carousel: top 5 food service categories in Brazil", pt: "Carrossel: as 5 maiores categorias de food service no Brasil" } },
+  { n: "08", reel: true, alt: "Reel: Cortex Community, como grandes redes definem o próximo ponto" },
+  { n: "09", alt: { en: "Carousel: erros com IA que muita gente já cometeu", pt: "Carrossel: erros com IA que muita gente já cometeu" } },
+  { n: "10", reel: true, alt: "Reel: tantos clientes… onde estão todos eles?" },
+  { n: "11", reel: true, alt: "Reel: como o Bob's planeja dobrar a rede" },
+  { n: "12", alt: { en: "Carousel: top 10 cities by consumption potential for Black Friday", pt: "Carrossel: as 10 cidades com maior potencial de consumo na Black Friday" } },
+], lang);
+
+// Institutional digital campaign: four concepts, each in square, 1.91:1, 4:5 and 9:16.
+const cp = `${base}/campaign`;
+const feedAd = { en: "Instagram feed ad", pt: "Anúncio no feed do Instagram" }[lang];
+const storyAd = { en: "Instagram story ad", pt: "Anúncio nos stories do Instagram" }[lang];
+const metaAds = [
+  { kind: "feed", src: `${cp}/dados-feed.jpg`, alt: `${feedAd}: Dados sozinhos não decidem nada. Nossa inteligência, sim.`, caption: "Dados sozinhos não decidem nada. Nossa inteligência, sim." },
+  { kind: "story", src: `${cp}/time-story.jpg`, alt: `${storyAd}: O que seu time faria com o dobro de inteligência?` },
+  { kind: "feed", src: `${cp}/liderando-feed.jpg`, alt: `${feedAd}: Você está liderando o mercado ou apenas reagindo a ele?`, caption: "Você está liderando o mercado ou apenas reagindo a ele?" },
+  { kind: "story", src: `${cp}/dedicada-story.jpg`, alt: `${storyAd}: Dedicada a quem lidera. Potencializada por quem domina crescimento.` },
+];
+
+const gallery = localize([
+  {
+    src: `${base}/pattern-visual.jpg`,
+    alt: {
+      en: "Pattern of violet pills behind the augmented intelligence headline",
+      pt: "Padrão de cápsulas violeta atrás do título sobre inteligência aumentada",
+    },
+    width: 2400,
+    height: 1350,
+    full: false,
+  },
+  {
+    src: `${base}/office-podcast.jpg`,
+    alt: {
+      en: "Podcast room with a neon Cortex logo over a brick wall",
+      pt: "Sala de podcast com o logo da Cortex em neon sobre uma parede de tijolos",
+    },
+    width: 2400,
+    height: 1310,
+    full: false,
+  },
+  {
+    src: `${base}/wallpaper-1.jpg`,
+    alt: {
+      en: "Desktop wallpaper with a volumetric violet shape and the line Made for humans, powered by AI",
+      pt: "Papel de parede de computador com uma forma violeta volumétrica e a frase Made for humans, powered by AI",
+    },
+    width: 1920,
+    height: 1080,
+    full: false,
+  },
+  {
+    src: `${base}/wallpaper-2.jpg`,
+    alt: {
+      en: "Desktop wallpaper in magenta and violet with the line Mais do que uma ferramenta, somos um modo de pensar",
+      pt: "Papel de parede de computador em magenta e violeta com a frase Mais do que uma ferramenta, somos um modo de pensar",
+    },
+    width: 1921,
+    height: 1080,
+    full: false,
+  },
+  {
+    src: `${base}/office-wall.jpg`,
+    alt: {
+      en: "Large dimensional Cortex logo lit in violet on a perforated metal wall in the office",
+      pt: "Grande logo da Cortex em relevo, iluminado em violeta, numa parede de metal perfurado do escritório",
+    },
+    width: 2400,
+    height: 1610,
+    full: true,
+  },
+], lang);
+
+// Pills for the animated pattern behind the positioning statement: [width in units, gap after]
+const pillRows = [
+  [3, 1, 1, 1, 5, 1, 2, 1, 1, 1, 4, 1, 2, 1, 6, 1, 1, 1, 3, 1],
+  [1, 1, 4, 1, 2, 1, 6, 1, 1, 1, 3, 1, 5, 1, 1, 1, 2, 1, 4, 1],
+  [5, 1, 1, 1, 3, 1, 2, 1, 6, 1, 1, 1, 4, 1, 2, 1, 1, 1, 3, 1],
+];
+---
+
+<Layout title={t.title} description={t.description}>
+  <Nav />
+  <main id="main">
+    <article class="case">
+      <header class="container case__header">
+        <p class="case__crumb" data-reveal data-reveal-group="case-head">
+          <a href={link("/#work")}>{ui.crumbWork}</a> / {t.crumb}
+        </p>
+        <p class="case__meta" data-reveal data-reveal-group="case-head" data-reveal-delay="60">
+          {t.meta}
+        </p>
+        <h1 class="case__title" data-reveal data-reveal-group="case-head" data-reveal-delay="120" set:html={t.heading} />
+
+        <div class="case__intro">
+          <div class="case__intro-col" data-reveal data-reveal-group="case-head" data-reveal-delay="200">
+            <p class="case__tagline">{t.tagline}</p>
+            <ul class="case__tags">
+              {tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+          <p
+            class="case__summary prose"
+            data-reveal
+            data-reveal-group="case-head"
+            data-reveal-delay="260"
+          >
+            {t.summary}
+          </p>
+        </div>
+      </header>
+
+      <div class="container">
+        <figure class="case__hero" data-reveal data-reveal-group="case-media">
+          <img
+            src={`${base}/hero.jpg`}
+            alt={t.heroAlt}
+            loading="eager"
+            decoding="async"
+            width="2400"
+            height="1350"
+          />
+        </figure>
+      </div>
+
+      <div class="container case__sections">
+        {sections.map((section, i) => (
+          <div
+            class="case__section"
+            data-reveal
+            data-reveal-group="case-sections"
+            data-reveal-delay={i * 80}
+          >
+            <h2 class="case__section-heading">{section.heading}</h2>
+            <p class="prose case__section-body">{section.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Positioning: the brand's own type and color take over the page -->
+      <section class="cx-statement" aria-labelledby="cx-statement-heading">
+        <div class="cx-pattern" aria-hidden="true">
+          {pillRows.map((row, r) => (
+            <div class="cx-pattern__row" style={`--row: ${r}`}>
+              {[0, 1].map(() => (
+                <div class="cx-pattern__track">
+                  {row.map((units, i) =>
+                    i % 2 === 0 ? (
+                      <span class="cx-pill" style={`--u: ${units}`}></span>
+                    ) : (
+                      <span class="cx-gap" style={`--u: ${units}`}></span>
+                    )
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div class="container cx-statement__inner">
+          <h2 id="cx-statement-heading" class="cx-label" data-reveal data-reveal-group="cx-statement">
+            {t.positioning}
+          </h2>
+          <p class="cx-statement__lead" data-reveal data-reveal-group="cx-statement" data-reveal-delay="80" set:html={t.positioningLead} />
+          <p class="cx-statement__body" data-reveal data-reveal-group="cx-statement" data-reveal-delay="160">
+            {t.positioningBody}
+          </p>
+
+          <p class="cx-tagline" data-reveal data-reveal-group="cx-statement" data-reveal-delay="220">
+            Made for humans,<br /><span>powered by AI.</span>
+          </p>
+
+          <dl class="cx-brain">
+            {brain.map((item, i) => (
+              <div class="cx-brain__item" data-reveal data-reveal-group="cx-brain" data-reveal-delay={i * 70}>
+                <dt>{item.label}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <!-- Symbol -->
+      <section class="container cx-block" aria-labelledby="cx-symbol-heading">
+        <div class="cx-block__text" data-reveal data-reveal-group="cx-symbol">
+          <h2 id="cx-symbol-heading" class="case__section-heading">{t.symbol}</h2>
+          <p class="prose case__section-body">
+            {t.symbolBody}
+          </p>
+        </div>
+        <figure class="cx-board cx-board--light cx-board--inline" data-reveal data-reveal-group="cx-symbol" data-reveal-delay="100">
+          <video
+            class="case__loop"
+            src="/videos/cortex-rebrand/motion-logo.mp4"
+            poster="/videos/cortex-rebrand/motion-logo-poster.jpg"
+            width="1920"
+            height="1080"
+            aria-label={t.motionLabel}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </figure>
+      </section>
+
+      <div class="container cx-boards">
+        <ul class="cx-fit" aria-label={t.colorFitLabel}>
+          {colorFit.map((tile, i) => (
+            <li
+              class:list={["cx-fit__tile", `cx-fit__tile--${tile.bg}`, { "cx-fit__tile--wide": tile.wide }]}
+              data-card
+              data-reveal
+              data-reveal-group="cx-logo-fit"
+              data-reveal-delay={i * 60}
+            >
+              <img
+                class:list={["cx-fit__mark", { "cx-fit__mark--symbol": tile.symbol }]}
+                src={tile.src}
+                alt={tile.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Architecture -->
+      <section class="container cx-arch" aria-labelledby="cx-arch-heading">
+        <div class="cx-arch__intro" data-reveal data-reveal-group="cx-arch">
+          <h2 id="cx-arch-heading" class="case__section-heading">{t.archHeading}</h2>
+          <div class="prose case__section-body">
+            {t.archBody.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <figure class="cx-arch__panel" data-reveal data-reveal-group="cx-arch-panel">
+          <p class="cx-arch__cap" set:html={t.whereCap} />
+          <div class="cx-spec">
+            {spectrum.map((seg) => (
+              <div class="cx-spec__seg">{seg.label}<small>{seg.note}</small></div>
+            ))}
+            <div class="cx-spec__seg cx-spec__seg--on">
+              {t.brandedHouse}<small>{t.brandedHouseNote}</small>
+              <div class="cx-spec__pins">
+                <div class="cx-spec__pin"><strong>{t.initiatives}</strong>{t.initiativesPin}</div>
+                <div class="cx-spec__pin"><strong>{t.products}</strong>{t.productsPin}</div>
+              </div>
+            </div>
+          </div>
+          <div class="cx-spec__axis" aria-hidden="true"><span>{t.moreSeparate}</span><span>{t.moreUnified}</span></div>
+
+          <hr class="cx-arch__divider" />
+
+          <p class="cx-arch__cap" set:html={t.familyCap} />
+          <div class="cx-tree__root">
+            <img src={`${base}/logo/logo-white-green.svg`} alt={t.rootAlt} loading="lazy" decoding="async" />
+            <span>{t.root}</span>
+          </div>
+          <div class="cx-tree__stem" aria-hidden="true"></div>
+          <div class="cx-tree__branches">
+            <div class="cx-tree__branch">
+              <p class="cx-tree__kicker">{t.products}</p>
+              <h3 class="cx-tree__title">{t.sameIdentity}</h3>
+              <p class="cx-tree__desc">{t.sameIdentityDesc}</p>
+              <ul class="cx-fit cx-products" aria-label={t.productLogos}>
+                {products.map((tile, i) => (
+                  <li
+                    class:list={["cx-fit__tile", `cx-fit__tile--${tile.bg}`, { "cx-fit__tile--wide": tile.wide }]}
+                    data-card
+                    data-reveal
+                    data-reveal-group="cx-arch-grid"
+                    data-reveal-delay={i * 70}
+                  >
+                    <img class="cx-products__logo" src={tile.src} alt={tile.alt} loading="lazy" decoding="async" />
+                    <span class="cx-products__audience">{tile.audience}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="cx-tree__branch">
+              <p class="cx-tree__kicker">{t.initiatives}</p>
+              <h3 class="cx-tree__title">{t.derivedIdentity}</h3>
+              <p class="cx-tree__desc">{t.derivedIdentityDesc}</p>
+              <ul class="cx-inits">
+                {initiatives.map((item) => (
+                  <li><b>{item.name}</b><span>{item.role}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <!-- Instagram -->
+      <section class="container cx-ig" aria-label={t.igLabel}>
+        <div class="cx-phone" data-reveal data-reveal-group="cx-ig">
+          <div class="cx-phone__screen">
+            <div class="cx-phone__scroll">
+              <header class="ig-top">
+                <span class="ig-top__user">
+                  becortex
+                  <svg class="ig-verified" viewBox="0 0 40 40" aria-label={t.verified}><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>
+                </span>
+              </header>
+
+              <div class="ig-profile">
+                <img class="ig-avatar" src={`${ig}/profile.jpg`} alt={t.avatarAlt} loading="lazy" />
+                <dl class="ig-stats">
+                  <div><dt>seguidores</dt><dd>17,2 mil</dd></div>
+                  <div><dt>seguindo</dt><dd>668</dd></div>
+                </dl>
+              </div>
+              <div class="ig-bio">
+                <strong>Cortex</strong>
+                <span>IA + dados + agentes para transformar negócios.</span>
+                <span>💜 Made for Humans, Powered by AI.</span>
+                <span class="ig-bio__link">linktr.ee/becortex</span>
+              </div>
+
+              <ul class="ig-highlights" aria-label={t.highlights}>
+                {igHighlights.map((h) => (
+                  <li>
+                    <img src={h.src} alt="" loading="lazy" />
+                    <span>{h.label}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="ig-tabs" aria-hidden="true">
+                <span class="is-active"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" /></svg></span>
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z" /></svg></span>
+                <span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="12" cy="10" r="3" /><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5" /></svg></span>
+              </div>
+
+              <ul class="ig-grid" aria-label={t.latestPosts}>
+                {igPosts.map((post) => (
+                  <li>
+                    <img src={`${ig}/post-${post.n}.jpg`} alt={post.alt} loading="lazy" decoding="async" />
+                    {post.pinned ? (
+                      <svg class="ig-badge ig-badge--pinned" viewBox="0 0 24 24" aria-label={t.pinned}><path d="M15 3l6 6-3 1-4 4 1 4-2 2-4-4-5 5-1-1 5-5-4-4 2-2 4 1 4-4z" /></svg>
+                    ) : post.reel ? (
+                      <svg class="ig-badge" viewBox="0 0 24 24" aria-label={t.reel}><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M10 9v6l5-3z" fill="currentColor" stroke="none" /></svg>
+                    ) : (
+                      <svg class="ig-badge" viewBox="0 0 24 24" aria-label={t.carousel}><rect x="7" y="7" width="13" height="13" rx="2" /><path d="M4 16V6a2 2 0 0 1 2-2h10" /></svg>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container case__film" aria-labelledby="case-film-heading">
+        <h2 id="case-film-heading" class="case__section-heading" data-reveal data-reveal-group="case-film">
+          {t.film}
+        </h2>
+        <figure class="case__film-frame" data-reveal data-reveal-group="case-film">
+          <video
+            class="case__film-player"
+            src="/videos/cortex-rebrand/positioning-film.mp4"
+            poster="/videos/cortex-rebrand/positioning-film-poster.jpg"
+            width="1920"
+            height="1080"
+            controls
+            preload="none"
+            playsinline
+          >
+            <p>
+              {ui.noVideo}
+              <a href="/videos/cortex-rebrand/positioning-film.mp4">{ui.downloadFilm}</a>{ui.instead}
+            </p>
+          </video>
+        </figure>
+      </section>
+
+      <div class="container">
+        <h2 class="case__section-heading cx-gallery-heading" data-reveal data-reveal-group="cx-gallery-head">
+          {t.inTheWorld}
+        </h2>
+      </div>
+      <div class="container cx-ads">
+        <figure class="cx-ads__stage cx-ads__stage--meta" data-reveal data-reveal-group="cx-ads-meta">
+          <div class="cx-ads__phones">
+            {metaAds.map((ad) => (
+              <div class:list={["ad-phone", `ad-phone--${ad.kind}`]}>
+                <div class="ad-phone__screen">
+                  {ad.kind === "feed" ? (
+                    <div class="ad-feed">
+                      <div class="ad-feed__head">
+                        <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                        <span><strong>becortex</strong><small>Patrocinado</small></span>
+                        <span class="ad-dots" aria-hidden="true">•••</span>
+                      </div>
+                      <img class="ad-feed__media" src={ad.src} alt={ad.alt} loading="lazy" decoding="async" />
+                      <div class="ad-feed__cta"><span>Saiba mais</span><span aria-hidden="true">›</span></div>
+                      <div class="ad-feed__actions" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+                        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /></svg>
+                        <svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2 2 7z" /></svg>
+                      </div>
+                      <p class="ad-feed__caption"><strong>becortex</strong> {ad.caption}</p>
+                      <div class="ad-feed__next" aria-hidden="true"></div>
+                    </div>
+                  ) : (
+                    <div class="ad-story">
+                      <div class="ad-story__top">
+                        <span class="ad-story__bar"><i></i></span>
+                        <span class="ad-story__user">
+                          <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                          <strong>becortex</strong><small>Patrocinado</small>
+                        </span>
+                      </div>
+                      <img class="ad-story__media" src={ad.src} alt={ad.alt} loading="lazy" decoding="async" />
+                      <div class="ad-story__cta"><span aria-hidden="true">⌃</span>Saiba mais</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </figure>
+
+        <figure class="cx-ads__stage cx-ads__stage--google" data-reveal data-reveal-group="cx-ads-google">
+          <div class="ad-browser">
+            <div class="ad-browser__bar" aria-hidden="true">
+              <span class="ad-browser__lights"><i></i><i></i><i></i></span>
+              <span class="ad-browser__url"></span>
+            </div>
+            <div class="ad-browser__page">
+              <div class="ad-browser__search" aria-hidden="true"><span></span></div>
+              <div class="ad-browser__layout">
+                <ul class="ad-videos">
+                  <li class="ad-video ad-video--sponsored">
+                    <img src={`${cp}/dedicada-wide.jpg`} alt={t.videoAdAlt} loading="lazy" decoding="async" />
+                    <div class="ad-video__meta">
+                      <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                      <div>
+                        <strong>Dedicada a quem lidera. Potencializada por quem domina crescimento.</strong>
+                        <small><b>Patrocinado</b> · Cortex</small>
+                      </div>
+                    </div>
+                    <span class="ad-video__cta">Saiba mais</span>
+                  </li>
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <li class="ad-video" aria-hidden="true">
+                      <span class="ad-ph ad-ph--thumb"></span>
+                      <div class="ad-video__meta">
+                        <span class="ad-ph ad-ph--avatar"></span>
+                        <div><span class="ad-ph ad-ph--line"></span><span class="ad-ph ad-ph--line ad-ph--short"></span></div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <aside class="ad-side">
+                  <div class="ad-banner">
+                    <small>Anúncio</small>
+                    <img src={`${cp}/time-square.jpg`} alt={t.displayTimeAlt} loading="lazy" decoding="async" />
+                  </div>
+                  <div class="ad-banner">
+                    <small>Anúncio</small>
+                    <img src={`${cp}/liderando-wide.jpg`} alt={t.displayLeadAlt} loading="lazy" decoding="async" />
+                  </div>
+                  <span class="ad-ph ad-ph--line"></span>
+                  <span class="ad-ph ad-ph--line ad-ph--short"></span>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cx-ads__caption">{t.googleCaption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="container case__gallery">
+        {gallery.map((item) => (
+          <figure
+            class:list={["case__gallery-item", { "case__gallery-item--full": item.full }]}
+            data-reveal
+            data-reveal-group="case-gallery"
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              width={item.width}
+              height={item.height}
+            />
+          </figure>
+        ))}
+      </div>
+
+      <div class="container case__results" data-reveal data-reveal-group="case-results">
+        <h2 class="case__results-heading">{ui.results}</h2>
+        <p class="prose case__results-lead">
+          {t.resultsLead} <a href={link("/work/cortex-summit/")}>Cortex Summit 2026</a>.
+        </p>
+      </div>
+
+      <a class="case__next case__next--image" href={link("/work/cortex-summit/")} style="--next-bg: url(/images/work/cortex-summit/theatre-wide.jpg); --next-tint: #741e91">
+        <div class="container case__next-inner">
+          <span class="case__next-label">{ui.nextProject}</span>
+          <span class="case__next-title">Cortex Summit</span>
+          <span class="case__next-category">{t.nextCategory}</span>
+        </div>
+      </a>
+    </article>
+  </main>
+
+  <ContactFooter />
+</Layout>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Decorative loops autoplay muted; with reduced motion they stay paused and get controls instead.
+  if (reduce) {
+    document.querySelectorAll<HTMLVideoElement>(".case__loop").forEach((video) => {
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.controls = true;
+    });
+  }
+
+
+  // The Instagram feed scrolls to its own bottom: tell the animation how tall the phone screen is.
+  const screen = document.querySelector<HTMLElement>(".cx-phone__screen");
+  const feed = document.querySelector<HTMLElement>(".cx-phone__scroll");
+  if (screen && feed) {
+    const size = () => feed.style.setProperty("--screen-h", `${screen.clientHeight}px`);
+    size();
+    new ResizeObserver(size).observe(screen);
+  }
+</script>
+
+<style>
+  @font-face {
+    font-family: "REM";
+    src: url("/fonts/REM-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  .case {
+    --cx-violet: #741e91;
+    --cx-violet-dark: #241330;
+    --cx-magenta: #801245;
+    --cx-orange: #fea931;
+    --cx-green: #71bda3;
+    --cx-gray: #ddd5df;
+    --cx-font: "REM", var(--font-body);
+  }
+
+  .case__header {
+    padding-block: var(--space-3xl) var(--space-2xl);
+  }
+
+  .case__crumb {
+    font-size: var(--text-label);
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .case__crumb a {
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .case__crumb a:hover,
+  .case__crumb a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .case__meta {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  .case__title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    max-width: 20ch;
+  }
+
+  .case__intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xl);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .case__intro-col {
+    flex: 1 1 260px;
+  }
+
+  .case__tagline {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .case__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case__tags li {
+    padding: var(--space-2xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-label);
+    color: var(--color-muted);
+  }
+
+  .case__summary {
+    flex: 1 1 320px;
+    color: var(--color-muted-strong);
+    font-size: var(--text-body-lg);
+    max-width: 48ch;
+  }
+
+  .case__hero {
+    margin: 0 0 var(--space-3xl);
+    border-radius: clamp(16px, 2.4vw, 28px);
+    overflow: hidden;
+  }
+
+  .case__hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .case__sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .case__section-heading {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .case__section-body {
+    color: var(--color-muted-strong);
+    max-width: 52ch;
+  }
+
+  /* ---------- Positioning statement ---------- */
+
+  .cx-statement {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--cx-violet-dark);
+    color: #fff;
+    padding-block: var(--space-4xl);
+  }
+
+  .cx-statement__inner {
+    position: relative;
+  }
+
+  .cx-label {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--cx-green);
+    margin-bottom: var(--space-lg);
+  }
+
+  .cx-statement__lead {
+    font-family: var(--cx-font);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .cx-statement__lead em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cx-green);
+  }
+
+  .cx-statement__body {
+    margin-top: var(--space-lg);
+    font-family: var(--cx-font);
+    font-weight: 300;
+    font-size: var(--text-body-lg);
+    line-height: 1.5;
+    max-width: 46ch;
+    color: oklch(100% 0 0 / 78%);
+  }
+
+  .cx-tagline {
+    margin-top: var(--space-3xl);
+    font-family: var(--cx-font);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 1.2rem + 5.6vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .cx-tagline span {
+    color: var(--cx-green);
+  }
+
+  .cx-brain {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-3xl) 0 0;
+    padding-top: var(--space-xl);
+    border-top: 1px solid oklch(100% 0 0 / 18%);
+  }
+
+  .cx-brain__item dt {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--cx-gray);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .cx-brain__item dd {
+    margin: 0;
+    font-family: var(--cx-font);
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: oklch(100% 0 0 / 88%);
+  }
+
+  /* Drifting pill pattern, built from the flat graphics */
+  .cx-pattern {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    display: grid;
+    gap: 14px;
+    padding-bottom: var(--space-xl);
+    opacity: 0.32;
+    --unit: clamp(22px, 2.6vw, 38px);
+    mask-image: linear-gradient(to top, #000 30%, transparent);
+  }
+
+  .cx-pattern__row {
+    display: flex;
+    width: max-content;
+    animation: cx-drift calc(70s + var(--row) * 18s) linear infinite;
+    animation-direction: var(--dir, normal);
+  }
+
+  .cx-pattern__row:nth-child(2) {
+    --dir: reverse;
+  }
+
+  .cx-pattern__track {
+    display: flex;
+    gap: 0;
+  }
+
+  .cx-pill,
+  .cx-gap {
+    flex: none;
+    height: var(--unit);
+    width: calc(var(--u) * var(--unit));
+  }
+
+  .cx-pill {
+    border-radius: 999px;
+    background: var(--cx-violet);
+  }
+
+  .cx-pattern__row:nth-child(3) .cx-pill:nth-child(4n) {
+    background: var(--cx-magenta);
+  }
+
+  .cx-pattern__row:nth-child(1) .cx-pill:nth-child(7n) {
+    background: var(--cx-green);
+  }
+
+  @keyframes cx-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- Blocks ---------- */
+
+  .cx-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-top: var(--space-4xl);
+  }
+
+  .cx-block--stack {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .cx-board.cx-board--inline {
+    grid-column: auto;
+  }
+
+  .cx-boards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+  }
+
+  .cx-boards--flush {
+    padding-top: 0;
+  }
+
+  .cx-board {
+    grid-column: 1 / -1;
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--cx-violet-dark);
+  }
+
+  .cx-board--half {
+    grid-column: auto;
+  }
+
+  .cx-board--light {
+    background: #fdfdfd;
+  }
+
+  .cx-board img,
+  .cx-board video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Logo color fit bento */
+  .cx-fit {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cx-fit__tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-lg);
+    border-radius: clamp(12px, 1.6vw, 20px);
+    overflow: hidden;
+  }
+
+  .cx-fit__tile--wide {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+
+  .cx-fit__tile--violet {
+    background: var(--cx-violet);
+  }
+
+  .cx-fit__tile--dark {
+    background: var(--cx-violet-dark);
+  }
+
+  .cx-fit__tile--white {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .cx-fit__tile--wave {
+    background: var(--cx-violet-dark) url("/images/work/cortex-rebrand/wave.jpg") center / cover;
+  }
+
+  .cx-fit__mark {
+    width: min(78%, 300px);
+    height: auto;
+  }
+
+  .cx-fit__tile--wide .cx-fit__mark {
+    width: min(56%, 420px);
+  }
+
+  .cx-fit__mark--symbol {
+    width: min(64%, 260px);
+  }
+
+  /* Product logos bento */
+  .cx-products__logo {
+    width: min(100%, clamp(180px, 19vw, 270px));
+    height: auto;
+  }
+
+  /* ---------- Brand architecture ---------- */
+
+  .cx-arch {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-4xl);
+  }
+
+  .cx-arch__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-2xl);
+  }
+
+  .cx-arch__intro .case__section-heading {
+    margin: 0;
+  }
+
+  .cx-arch__intro p {
+    margin: 0 0 var(--space-sm);
+  }
+
+  .cx-arch__panel {
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: clamp(12px, 1.6vw, 20px);
+    background: var(--cx-violet-dark);
+    color: #fff;
+    font-family: var(--cx-font);
+  }
+
+  .cx-arch__cap {
+    margin: 0 0 var(--space-md);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    color: var(--cx-gray);
+  }
+
+  .cx-arch__cap b {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .cx-arch__divider {
+    height: 1px;
+    margin: clamp(2.5rem, 6vw, 5rem) 0;
+    border: 0;
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .cx-spec {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
+    gap: 4px;
+  }
+
+  .cx-spec__seg {
+    padding-top: var(--space-xs);
+    border-top: 2px solid rgb(255 255 255 / 25%);
+    font-size: 0.9375rem;
+    color: rgb(255 255 255 / 55%);
+  }
+
+  .cx-spec__seg small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8125rem;
+  }
+
+  .cx-spec__seg--on {
+    border-top-color: var(--cx-green);
+    color: #fff;
+  }
+
+  .cx-spec__pins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  .cx-spec__pin {
+    padding: 4px 0 4px var(--space-xs);
+    border-left: 2px solid var(--cx-green);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--cx-gray);
+  }
+
+  .cx-spec__pin strong {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .cx-spec__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 50%);
+  }
+
+  .cx-tree__root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cx-tree__root img {
+    width: clamp(160px, 22vw, 240px);
+    height: auto;
+  }
+
+  .cx-tree__root span {
+    margin-top: var(--space-xs);
+    font-size: 0.875rem;
+    color: var(--cx-gray);
+  }
+
+  .cx-tree__stem {
+    width: 2px;
+    height: 40px;
+    margin: var(--space-md) auto 0;
+    background: var(--cx-green);
+  }
+
+  .cx-tree__branches {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-sm) var(--space-lg);
+    padding-top: 28px;
+    border-top: 2px solid var(--cx-green);
+  }
+
+  .cx-tree__branch {
+    position: relative;
+  }
+
+  .cx-tree__branch::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cx-green);
+    transform: translate(-3.5px, -3.5px);
+  }
+
+  .cx-tree__kicker {
+    margin: 0 0 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cx-green);
+  }
+
+  .cx-tree__title {
+    margin: 0 0 4px;
+    font-family: var(--cx-font);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .cx-tree__desc {
+    max-width: 46ch;
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--cx-gray);
+  }
+
+  .cx-arch .cx-products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .cx-arch .cx-fit__tile {
+    position: relative;
+    grid-column: span 2;
+    aspect-ratio: auto;
+    min-height: clamp(180px, 18vw, 240px);
+    padding: var(--space-md) var(--space-md) 3rem;
+  }
+
+  .cx-arch .cx-fit__tile--wide {
+    grid-column: span 3;
+  }
+
+  .cx-arch .cx-fit__tile--dark {
+    background: #1a0d24;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  }
+
+  .cx-arch .cx-products__logo {
+    width: min(84%, 220px);
+  }
+
+  .cx-arch .cx-fit__tile--wide .cx-products__logo {
+    width: min(60%, 260px);
+  }
+
+  .cx-products__audience {
+    position: absolute;
+    right: var(--space-md);
+    bottom: var(--space-sm);
+    left: var(--space-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--cx-gray);
+  }
+
+  .cx-fit__tile--white .cx-products__audience {
+    color: #6b5a70;
+  }
+
+  .cx-inits {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cx-inits li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: var(--radius-md);
+  }
+
+  .cx-inits b {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .cx-inits span {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--cx-gray);
+    text-align: right;
+  }
+
+  @media (max-width: 56rem) {
+    .cx-arch__intro,
+    .cx-tree__branches {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cx-tree__branches {
+      gap: var(--space-2xl);
+    }
+
+    .cx-tree__branch + .cx-tree__branch {
+      padding-top: 28px;
+      border-top: 2px solid var(--cx-green);
+    }
+
+    .cx-tree__branch + .cx-tree__branch::before {
+      top: -2px;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .cx-spec {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cx-spec__seg--on {
+      grid-column: 1 / -1;
+    }
+
+    .cx-spec__pins {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-arch .cx-products {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-arch .cx-products .cx-fit__tile {
+      grid-column: auto;
+      aspect-ratio: auto;
+      min-height: 180px;
+    }
+
+    .cx-arch .cx-fit__tile--wide .cx-products__logo {
+      width: min(84%, 220px);
+    }
+  }
+
+  /* Instagram mockup */
+  .cx-ig {
+    display: grid;
+    justify-items: center;
+    padding-top: var(--space-4xl);
+  }
+
+  .cx-phone {
+    min-width: 0;
+    justify-self: center;
+    width: min(100%, 300px);
+    aspect-ratio: 9 / 19;
+    padding: 10px;
+    border-radius: 46px;
+    background: #111;
+    box-shadow: inset 0 0 0 2px #2a2a2a;
+  }
+
+  .cx-phone__screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #fff;
+    color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  /* The feed glides down slowly, then back up; hovering pauses it */
+  .cx-phone__scroll {
+    animation: cx-feed 11s ease-in-out infinite alternate;
+  }
+
+  .cx-phone:hover .cx-phone__scroll {
+    animation-play-state: paused;
+  }
+
+  @keyframes cx-feed {
+    0%,
+    12% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(calc(-100% + var(--screen-h, 720px)));
+    }
+  }
+
+  .ig-top {
+    display: flex;
+    justify-content: center;
+    padding: 34px 12px 8px;
+  }
+
+  .ig-top__user {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .ig-verified {
+    width: 13px;
+    height: 13px;
+  }
+
+  .ig-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 12px 8px;
+  }
+
+  .ig-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf);
+    box-sizing: border-box;
+  }
+
+  .ig-stats {
+    display: flex;
+    gap: 22px;
+    margin: 0;
+  }
+
+  .ig-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .ig-stats dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .ig-stats dt {
+    color: #000;
+  }
+
+  .ig-bio {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 10px;
+  }
+
+  .ig-bio__link {
+    color: #00376b;
+    font-weight: 600;
+  }
+
+  .ig-highlights {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 2px 12px 10px;
+    overflow: hidden;
+  }
+
+  .ig-highlights li {
+    flex: none;
+    width: 48px;
+    text-align: center;
+    font-size: 9px;
+  }
+
+  .ig-highlights img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 2px;
+    box-shadow: 0 0 0 1px #dbdbdb;
+    background: #fff;
+    box-sizing: border-box;
+    margin-bottom: 4px;
+  }
+
+  .ig-highlights span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ig-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #dbdbdb;
+  }
+
+  .ig-tabs span {
+    display: grid;
+    place-items: center;
+    padding: 8px 0;
+    color: #8e8e8e;
+  }
+
+  .ig-tabs .is-active {
+    color: #000;
+    box-shadow: inset 0 -1px 0 #000;
+  }
+
+  .ig-tabs svg,
+  .ig-badge {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 24px;
+  }
+
+  .ig-grid li {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #241330;
+  }
+
+  .ig-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ig-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+    color: #fff;
+    filter: drop-shadow(0 0 2px rgb(0 0 0 / 50%));
+  }
+
+  .ig-grid li:has(.ig-badge--pinned) .ig-badge {
+    fill: #fff;
+    stroke: none;
+  }
+
+  /* Campaign mockups */
+  .cx-ads {
+    display: grid;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+  }
+
+  .cx-ads__stage {
+    margin: 0;
+    padding: clamp(24px, 4vw, 56px);
+    border-radius: clamp(12px, 1.6vw, 20px);
+    overflow: hidden;
+  }
+
+  .cx-ads__stage--meta {
+    padding-bottom: calc(clamp(24px, 4vw, 56px) + 24px);
+    background: radial-gradient(circle at 30% 20%, #5c1673, #241330 70%);
+  }
+
+  .cx-ads__stage--google {
+    background: var(--cx-gray);
+  }
+
+  .cx-ads__caption {
+    margin-top: var(--space-md);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: oklch(100% 0 0 / 70%);
+  }
+
+  .cx-ads__stage--google .cx-ads__caption {
+    color: var(--cx-violet-dark);
+    opacity: 0.7;
+  }
+
+  .cx-ads__phones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 28px);
+    align-items: center;
+  }
+
+  .ad-phone {
+    padding: 6px;
+    border-radius: 30px;
+    background: #0c0c0c;
+    box-shadow: inset 0 0 0 1.5px #2b2b2b, 0 30px 60px rgb(0 0 0 / 35%);
+  }
+
+  .ad-phone:nth-child(even) {
+    transform: translateY(24px);
+  }
+
+  .ad-phone__screen {
+    position: relative;
+    aspect-ratio: 9 / 19.5;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 9px;
+    line-height: 1.3;
+    color: #000;
+  }
+
+  /* Feed post */
+  .ad-feed {
+    padding-top: 22px;
+  }
+
+  .ad-feed__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .ad-feed__head img,
+  .ad-story__user img,
+  .ad-video__meta > img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+
+  .ad-feed__head span:not(.ad-dots) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ad-feed__head small,
+  .ad-story__user small {
+    font-size: 8px;
+    opacity: 0.75;
+  }
+
+  .ad-dots {
+    letter-spacing: -1px;
+  }
+
+  .ad-feed__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .ad-feed__cta {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: #741e91;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .ad-feed__actions {
+    display: flex;
+    gap: 8px;
+    padding: 6px 8px 2px;
+  }
+
+  .ad-feed__actions svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .ad-feed__caption {
+    margin: 0;
+    padding: 2px 8px;
+  }
+
+  .ad-feed__next {
+    height: 120px;
+    margin-top: 8px;
+    background: linear-gradient(#ececec, #f6f6f6);
+  }
+
+  /* Story: profile in the top band, CTA in the bottom band, the creative untouched between */
+  .ad-phone--story .ad-phone__screen {
+    background: #000;
+  }
+
+  .ad-story {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 20px;
+    color: #fff;
+  }
+
+  .ad-story__top {
+    padding: 0 8px 6px;
+  }
+
+  .ad-story__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .ad-story__bar {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 35%);
+    overflow: hidden;
+  }
+
+  .ad-story__bar i {
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: #fff;
+  }
+
+  .ad-story__user {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .ad-story__cta {
+    align-self: center;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ad-story__cta span {
+    line-height: 0.6;
+  }
+
+  /* Browser: video platform with display banners */
+  .ad-browser {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 30px 60px rgb(36 19 48 / 22%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    color: #0f0f0f;
+  }
+
+  .ad-browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: #f1eff2;
+  }
+
+  .ad-browser__lights {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ad-browser__lights i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d6d0d8;
+  }
+
+  .ad-browser__url {
+    flex: 1;
+    max-width: 420px;
+    height: 20px;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .ad-browser__page {
+    padding: 16px 20px 24px;
+  }
+
+  .ad-browser__search {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .ad-browser__search span {
+    width: min(100%, 420px);
+    height: 28px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px #ddd;
+  }
+
+  .ad-browser__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+    gap: 24px;
+  }
+
+  .ad-videos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ad-video > img,
+  .ad-ph--thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.91 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .ad-video--sponsored {
+    grid-column: span 2;
+  }
+
+  .ad-video__meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .ad-video__meta > img {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+
+  .ad-video__meta strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .ad-video__meta small {
+    color: #606060;
+  }
+
+  .ad-video__cta {
+    display: block;
+    margin: 10px 0 0 36px;
+    padding: 7px 0;
+    border-radius: 999px;
+    background: #741e91;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .ad-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ad-banner small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    color: #606060;
+  }
+
+  .ad-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .ad-ph {
+    display: block;
+    background: #eeecef;
+    border-radius: 6px;
+  }
+
+  .ad-ph--avatar {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  .ad-video__meta > div {
+    flex: 1;
+  }
+
+  .ad-ph--line {
+    height: 10px;
+    margin-bottom: 6px;
+  }
+
+  .ad-ph--short {
+    width: 60%;
+  }
+
+  /* Film */
+  .case__film {
+    padding-top: var(--space-4xl);
+  }
+
+  .case__film-frame {
+    margin: 0;
+  }
+
+  .case__film-player {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    border-radius: var(--radius-md);
+    background: var(--cx-violet-dark);
+  }
+
+  .case__loop {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Gallery */
+  .cx-gallery-heading {
+    padding-top: var(--space-4xl);
+    margin-bottom: 0;
+  }
+
+  .case__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    padding-block: var(--space-md) var(--space-3xl);
+  }
+
+  .case__gallery-item {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--cx-violet-dark);
+  }
+
+  .case__gallery-item--full {
+    grid-column: 1 / -1;
+  }
+
+  .case__gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Results */
+  .case__results {
+    padding-block: var(--space-2xl) var(--space-3xl);
+  }
+
+  .case__results-heading {
+    font-size: var(--text-headline);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    margin-bottom: var(--space-md);
+  }
+
+  .case__results-lead {
+    color: var(--color-muted-strong);
+    font-size: var(--text-body-lg);
+    max-width: 48ch;
+  }
+
+  .case__results-lead a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .case__next {
+    display: block;
+    background: var(--cx-violet);
+    transition: background var(--duration-base) var(--ease-out-quart);
+  }
+
+  .case__next:hover,
+  .case__next:focus-visible {
+    background: var(--cx-violet-dark);
+  }
+
+  .case__next-inner {
+    padding-block: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .case__next-label {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: oklch(98% 0 0 / 75%);
+  }
+
+  .case__next-title {
+    font-family: var(--font-display);
+    font-size: var(--text-headline);
+    line-height: var(--leading-headline);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    color: oklch(98% 0 0);
+  }
+
+  .case__next-category {
+    font-size: var(--text-label);
+    color: oklch(98% 0 0 / 80%);
+  }
+
+  @media (max-width: 56rem) {
+    .cx-block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .cx-boards,
+    .case__gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-fit {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .cx-fit__tile {
+      padding: var(--space-sm);
+    }
+
+    .cx-fit__mark {
+      width: 86%;
+    }
+
+    .cx-fit__tile--wide .cx-fit__mark {
+      width: 62%;
+    }
+
+    .cx-fit__mark--symbol {
+      width: 80%;
+    }
+
+    .cx-fit__tile--wide,
+    .cx-fit__tile--wave {
+      grid-column: span 2;
+      aspect-ratio: 2 / 1;
+    }
+
+    .cx-products {
+      grid-template-columns: 1fr;
+    }
+
+    .cx-products .cx-fit__tile {
+      grid-column: auto;
+      aspect-ratio: 2 / 1;
+    }
+
+    .cx-products__logo {
+      width: min(62%, 240px);
+    }
+
+    .cx-board--half,
+    .case__gallery-item {
+      grid-column: auto;
+    }
+
+    .cx-ads__phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+
+    .ad-browser__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ad-videos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ad-video--sponsored {
+      grid-column: auto;
+    }
+
+    .ad-video:not(.ad-video--sponsored):nth-child(n + 3) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cx-phone__scroll {
+      animation: none;
+    }
+
+    .cx-pattern__row {
+      animation: none;
+    }
+  }
+</style>

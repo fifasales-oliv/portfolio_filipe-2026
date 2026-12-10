@@ -1,4 +1,5 @@
 import { logos } from "./logos";
+import { localize, localizePath, type Lang, type Localized } from "../i18n";
 
 export interface WorkCard {
   title: string;
@@ -13,12 +14,14 @@ export interface WorkCard {
   reel?: { src: string; color: string }[];
 }
 
-export const workCards: WorkCard[] = [
+type Text = string | Localized;
+
+const cards: (Omit<WorkCard, "title" | "category" | "imageAlt"> & { title: Text; category: Text; imageAlt: Text })[] = [
   {
-    title: "Cortex Rebrand",
+    title: { en: "Cortex Rebrand", pt: "Rebranding da Cortex" },
     category: "Rebranding",
     image: "/images/work/cortex-rebrand-thumb.jpg",
-    imageAlt: "The cortex logo in white over a deep violet field with a volumetric wave",
+    imageAlt: { en: "The cortex logo in white over a deep violet field with a volumetric wave", pt: "O logo da cortex em branco sobre um fundo violeta profundo com uma onda volumétrica" },
     aspect: "4 / 5",
     width: 1600,
     height: 1067,
@@ -26,29 +29,29 @@ export const workCards: WorkCard[] = [
   },
   {
     title: "Cortex Summit",
-    category: "Brand identity",
+    category: { en: "Brand identity", pt: "Identidade de marca" },
     image: "/images/work/cortex-summit-thumb.jpg",
-    imageAlt: "Cortex Summit coral symbol on a deep purple background",
+    imageAlt: { en: "Cortex Summit coral symbol on a deep purple background", pt: "Símbolo coral do Cortex Summit sobre fundo roxo profundo" },
     aspect: "4 / 5",
     width: 1600,
     height: 2000,
     href: "/work/cortex-summit/",
   },
   {
-    title: "Don't Feed This Monster",
-    category: "Campaign",
+    title: { en: "Don't Feed This Monster", pt: "Não Alimente Este Monstro" },
+    category: { en: "Campaign", pt: "Campanha" },
     image: "/images/work/dont-feed-this-monster-thumb.jpg",
-    imageAlt: "Don't Feed This Monster pink poster with an illustrated monster",
+    imageAlt: { en: "Don't Feed This Monster pink poster with an illustrated monster", pt: "Cartaz rosa de Não Alimente Este Monstro com um monstro ilustrado" },
     aspect: "4 / 5",
     width: 1600,
     height: 2000,
     href: "/work/dont-feed-this-monster/",
   },
   {
-    title: "The Tale of Fire and History",
-    category: "Film",
+    title: { en: "The Tale of Fire and History", pt: "O Fogo e a História" },
+    category: { en: "Film", pt: "Filme" },
     image: "/images/work/tale-of-fire-and-history.gif",
-    imageAlt: "Animated rocket launching over flames",
+    imageAlt: { en: "Animated rocket launching over flames", pt: "Animação de um foguete decolando sobre as chamas" },
     aspect: "3 / 4",
     width: 600,
     height: 338,
@@ -56,9 +59,9 @@ export const workCards: WorkCard[] = [
   },
   {
     title: "Logofolio",
-    category: "Brand design",
+    category: { en: "Brand design", pt: "Design de marcas" },
     image: "/images/work/logofolio-thumb.jpg",
-    imageAlt: "Grid of brand logos from the logofolio collection",
+    imageAlt: { en: "Grid of brand logos from the logofolio collection", pt: "Grade de logos da coleção do logofolio" },
     aspect: "4 / 5",
     width: 1600,
     height: 2000,
@@ -67,12 +70,17 @@ export const workCards: WorkCard[] = [
   },
   {
     title: "Granullê",
-    category: "Brand identity",
+    category: { en: "Brand identity", pt: "Identidade de marca" },
     image: "/images/work/granulle-thumb.jpg",
-    imageAlt: "Granullê wordmark in plum on a rose pink background",
+    imageAlt: { en: "Granullê wordmark in plum on a rose pink background", pt: "Logotipo da Granullê em ameixa sobre fundo rosa" },
     aspect: "4 / 5",
     width: 1600,
     height: 2000,
     href: "/work/granulle/",
   },
 ];
+
+/** The work cards in one language, linking to pages in that language. */
+export function getWorkCards(lang: Lang): WorkCard[] {
+  return cards.map((card) => ({ ...localize(card, lang), href: localizePath(card.href, lang) }) as WorkCard);
+}

@@ -1,6 +1,14 @@
 ---
 // Footer for the bento hero: the same tiles, gap and radius as the board above,
 // so the page ends as one more row of the grid instead of a ruled-off band.
+import { getLang, localize } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const t = localize({
+  heading: { en: "Got a project in mind? Say hi at", pt: "Tem um projeto em mente? Me chama em" },
+  based: { en: "Based in Brazil", pt: "Atualmente morando no Brasil" },
+  social: { en: "Social", pt: "Redes sociais" },
+}, lang);
 const year = new Date().getFullYear();
 const email = "oi@filipesales.com.br";
 
@@ -31,17 +39,17 @@ const social = [
 <footer class="foot">
   <div class="container foot__grid">
     <div data-card class="foot__tile">
-      <strong class="foot__heading">Got a project in mind? Say hi at</strong>
+      <strong class="foot__heading">{t.heading}</strong>
       <div class="foot__body">
         <div class="foot__contact">
           <a class="foot__email" href={`mailto:${email}`}>
             {email}
             <span class="foot__arrow" aria-hidden="true">→</span>
           </a>
-          <span class="foot__sub">Based in Brazil</span>
+          <span class="foot__sub">{t.based}</span>
         </div>
 
-        <nav aria-label="Social">
+        <nav aria-label={t.social}>
           <ul class="foot__links">
             {social.map((link) => (
               <li>

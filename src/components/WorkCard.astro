@@ -1,11 +1,13 @@
 ---
 import type { WorkCard } from "../data/workCards";
+import { getLang } from "../i18n";
 
 interface Props {
   card: WorkCard;
 }
 
 const { card } = Astro.props;
+const lang = getLang(Astro.currentLocale);
 ---
 
 <a class="card" href={card.href} data-reveal data-reveal-group="work">
@@ -30,7 +32,7 @@ const { card } = Astro.props;
     <span class="card__category">{card.category}</span>
     <span class="card__title">{card.title}</span>
     <span class="card__link">
-      View project
+      {lang === "pt" ? "Ver projeto" : "View project"}
       <span class="card__link-arrow">→</span>
     </span>
   </span>

@@ -3,26 +3,54 @@
 // Mounted on the home page (src/pages/index.astro); the projects live inside the board, so there is no separate Work section.
 import { logos } from "../data/logos";
 import { clients } from "../data/clients";
+import { getLang, localize, localizePath } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const link = (path: string) => localizePath(path, lang);
+const t = localize({
+  section: { en: "Introduction and selected work", pt: "Apresentação e projetos selecionados" },
+  aboutAlt: {
+    en: "Filipe Sales smiling in a beanie and sunglasses on a mountain trail",
+    pt: "Filipe Sales sorrindo, de gorro e óculos escuros, numa trilha na montanha",
+  },
+  aboutMe: { en: "About me", pt: "Sobre mim" },
+  currentlyAt: { en: "Currently at", pt: "Hoje na" },
+  brands: { en: "Brands I've worked with", pt: "Marcas que já atendi" },
+  whatIDo: { en: "What I do", pt: "Atuo como" },
+  show: { en: "Show", pt: "Mostrar" },
+  and: { en: "and", pt: "e" },
+  timeline: {
+    en: "Career timeline — drag or use the arrow keys",
+    pt: "Linha do tempo da carreira — arraste ou use as setas do teclado",
+  },
+  yearsUnit: { en: "yr", pt: "anos" },
+}, lang);
 
 
-const lines = [
-  ["Hi,", "I'm", "Filipe."],
-  ["I", "build", "brands", "people", "remember."],
-];
+const lines = localize({
+  en: [
+    ["Hi,", "I'm", "Filipe."],
+    ["I", "build", "brands", "people", "remember."],
+  ],
+  pt: [
+    ["Olá,", "me", "chamo", "Filipe."],
+    ["Crio", "marcas", "que", "ficam", "na", "memória."],
+  ],
+}, lang);
 let wordIndex = 0;
 
 // Career timeline for the years ruler, in decimal years (Apr 2014 = 2014.25).
 // `logo` points to a file in /public; companies without one show their `mark` monogram.
-const career = [
-  { from: 2007, company: "Agência Orion", role: "Graphic Designer", mark: "O" },
-  { from: 2008, company: "Rede Estado", role: "Graphic Designer", mark: "RE" },
-  { from: 2009, company: "Agência Aliah", role: "Graphic Designer", mark: "Al" },
-  { from: 2009.5, company: "Agência Pitaia", role: "Co-founder, Visual & Motion Designer", mark: "P" },
-  { from: 2010, company: "Sótom Comunica", role: "Art Director", mark: "S" },
-  { from: 2014.25, company: "Urso Agência", role: "Co-founder & Creative Director", mark: "U", logo: "/images/home/companies/urso.png" },
-  { from: 2020.58, company: "Cortex", role: "Senior Brand Designer", mark: "C", logo: "/images/home/cortex-mark.png" },
-  { from: 2022.67, company: "Cortex", role: "Brand & Design Coordinator", mark: "C", logo: "/images/home/cortex-mark.png" },
-];
+const career: { from: number; company: string; role: string; mark: string; logo?: string }[] = localize([
+  { from: 2007, company: "Agência Orion", role: { en: "Graphic Designer", pt: "Designer Gráfico" }, mark: "O" },
+  { from: 2008, company: "Rede Estado", role: { en: "Graphic Designer", pt: "Designer Gráfico" }, mark: "RE" },
+  { from: 2009, company: "Agência Aliah", role: { en: "Graphic Designer", pt: "Designer Gráfico" }, mark: "Al" },
+  { from: 2009.5, company: "Agência Pitaia", role: { en: "Co-founder, Visual & Motion Designer", pt: "Cofundador, Visual e Motion Designer" }, mark: "P" },
+  { from: 2010, company: "Sótom Comunica", role: { en: "Art Director", pt: "Diretor de Arte" }, mark: "S" },
+  { from: 2014.25, company: "Urso Agência", role: { en: "Co-founder & Creative Director", pt: "Cofundador e Diretor de Criação" }, mark: "U", logo: "/images/home/companies/urso.png" },
+  { from: 2020.58, company: "Cortex", role: { en: "Senior Brand Designer", pt: "Brand Designer Sênior" }, mark: "C", logo: "/images/home/cortex-mark.png" },
+  { from: 2022.67, company: "Cortex", role: { en: "Brand & Design Coordinator", pt: "Coordenador de Branding & Design" }, mark: "C", logo: "/images/home/cortex-mark.png" },
+], lang);
 const careerStart = career[0].from;
 const buildDate = new Date();
 const builtAt = buildDate.getFullYear() + buildDate.getMonth() / 12;
@@ -38,7 +66,10 @@ const ticks = Array.from({ length: (Math.ceil(careerYears) + 4) * 10 + 1 }, (_, 
   label: i % 10 === 0 ? i / 10 : null,
 }));
 
-const roles = ["Creative Director", "Brand Designer", "Brand Strategist"];
+const roles = localize({
+  en: ["Creative Director", "Brand Designer", "Brand Strategist"],
+  pt: ["Diretor de Criação", "Designer de Marcas", "Estrategista de Marca"],
+}, lang);
 
 interface WorkTile {
   href: string;
@@ -54,73 +85,85 @@ interface WorkTile {
   reel?: boolean;
 }
 
-const left: WorkTile[] = [
+const left: WorkTile[] = localize([
   {
     href: "/work/cortex-rebrand/",
     image: "/images/work/cortex-rebrand-thumb.jpg",
-    alt: "The cortex logo in white over a deep violet field with a volumetric wave",
-    title: "Cortex Rebrand",
-    note: "One augmented intelligence brand, made for humans",
+    alt: {
+      en: "The cortex logo in white over a deep violet field with a volumetric wave",
+      pt: "O logo da cortex em branco sobre um fundo violeta profundo com uma onda volumétrica",
+    },
+    title: { en: "Cortex Rebrand", pt: "Rebranding da Cortex" },
+    note: { en: "One augmented intelligence brand, made for humans", pt: "Uma só marca de inteligência aumentada, feita para humanos" },
     ratio: "3 / 2",
     delay: 0,
   },
   {
     href: "/work/dont-feed-this-monster/",
     image: "/images/work/dont-feed-this-monster-thumb.jpg",
-    alt: "Don't Feed This Monster pink poster with an illustrated monster",
-    title: "Don't Feed This Monster",
-    note: "Campaign that cut plate waste by 30%",
+    alt: {
+      en: "Don't Feed This Monster pink poster with an illustrated monster",
+      pt: "Cartaz rosa de Não Alimente Este Monstro com um monstro ilustrado",
+    },
+    title: { en: "Don't Feed This Monster", pt: "Não Alimente Este Monstro" },
+    note: { en: "Campaign that cut plate waste by 30%", pt: "Campanha que cortou em 30% as sobras no prato" },
     ratio: "1 / 1",
     delay: 90,
   },
   {
     href: "/work/granulle/",
     image: "/images/work/granulle-thumb.jpg",
-    alt: "Granullê wordmark in plum on a rose pink background",
+    alt: {
+      en: "Granullê wordmark in plum on a rose pink background",
+      pt: "Logotipo da Granullê em ameixa sobre fundo rosa",
+    },
     title: "Granullê",
-    note: "Gourmet brigadeiros as edible jewels",
+    note: { en: "Gourmet brigadeiros as edible jewels", pt: "Brigadeiros gourmet como joias comestíveis" },
     ratio: "3 / 2",
     delay: 180,
   },
-];
+], lang);
 
-const right: WorkTile[] = [
+const right: WorkTile[] = localize([
   {
     href: "/work/cortex-summit/",
     image: "/images/work/cortex-summit-thumb.jpg",
-    alt: "Cortex Summit coral symbol on a deep purple background",
+    alt: {
+      en: "Cortex Summit coral symbol on a deep purple background",
+      pt: "Símbolo coral do Cortex Summit sobre fundo roxo profundo",
+    },
     title: "Cortex Summit",
-    note: "Identity for Brazil's largest AI and go-to-market event",
+    note: { en: "Identity for Brazil's largest AI and go-to-market event", pt: "Identidade do maior evento de IA e go-to-market do Brasil" },
     ratio: "3 / 2",
     delay: 90,
   },
   {
     href: "/work/tale-of-fire-and-history/",
     image: "/images/work/tale-of-fire-and-history.gif",
-    alt: "Animated rocket launching over flames",
-    title: "The Tale of Fire and History",
-    note: "Film for fire prevention in Brazil",
+    alt: { en: "Animated rocket launching over flames", pt: "Animação de um foguete decolando sobre as chamas" },
+    title: { en: "The Tale of Fire and History", pt: "O Fogo e a História" },
+    note: { en: "Film for fire prevention in Brazil", pt: "Filme sobre prevenção de incêndios no Brasil" },
     ratio: "3 / 2",
     delay: 180,
   },
   {
     href: "/work/logofolio/",
     image: "/images/work/logofolio-thumb.jpg",
-    alt: "Grid of brand logos from the logofolio collection",
+    alt: { en: "Grid of brand logos from the logofolio collection", pt: "Grade de logos da coleção do logofolio" },
     title: "Logofolio",
-    note: "100+ identities built over 19 years",
+    note: { en: "100+ identities built over 19 years", pt: "Mais de 100 identidades criadas em 19 anos" },
     ratio: "3 / 2",
     delay: 270,
     reel: true,
   },
-];
+], lang);
 ---
 
-<section class="bento" id="top" aria-label="Introduction and selected work">
+<section class="bento" id="top" aria-label={t.section}>
   <div class="container bento__grid">
     <div class="bento__col bento__col--left">
       {left.map((tile) => (
-        <a data-card class:list={["tile", "tile--work", "tile--project", { "tile--reel": tile.reel }]} href={tile.href} style={`--ratio: ${tile.ratio}; --d: ${tile.delay}ms`}>
+        <a data-card class:list={["tile", "tile--work", "tile--project", { "tile--reel": tile.reel }]} href={link(tile.href)} style={`--ratio: ${tile.ratio}; --d: ${tile.delay}ms`}>
           <img src={tile.image} alt={tile.alt} width="1280" height="1600" loading="eager" decoding="async" />
           <span class="tile__scrim" aria-hidden="true"></span>
           {tile.pill && <span class="pill">{tile.pill}</span>}
@@ -133,10 +176,10 @@ const right: WorkTile[] = [
     </div>
 
     <div class="bento__center">
-      <a data-card class="tile tile--work tile--about" href="/about/" style="--ratio: 2 / 1; --d: 120ms">
+      <a data-card class="tile tile--work tile--about" href={link("/about/")} style="--ratio: 2 / 1; --d: 120ms">
         <img
           src="/images/home/about-mountain.jpg"
-          alt="Filipe Sales smiling in a beanie and sunglasses on a mountain trail"
+          alt={t.aboutAlt}
           width="1200"
           height="600"
           loading="eager"
@@ -146,7 +189,7 @@ const right: WorkTile[] = [
         <span class="tile__scrim" aria-hidden="true"></span>
         <span class="pill pill--arrow" aria-hidden="true">↗</span>
         <span class="tile__text">
-          <strong>About me</strong>
+          <strong>{t.aboutMe}</strong>
         </span>
       </a>
 
@@ -164,7 +207,7 @@ const right: WorkTile[] = [
         </h1>
 
         <p class="intro__status">
-          <span class="intro__status-label">Currently at</span>
+          <span class="intro__status-label">{t.currentlyAt}</span>
           <span class="chip chip--now">
             <img src="/images/home/cortex-mark.png" alt="" width="20" height="20" />
             Cortex
@@ -174,7 +217,7 @@ const right: WorkTile[] = [
       </div>
 
       <div data-card class="tile tile--mini tile--brands" style="--d: 300ms" data-rotator data-interval="2400" data-offset="1200">
-        <strong class="tile__heading">Brands I've worked with</strong>
+        <strong class="tile__heading">{t.brands}</strong>
         <span class="visually-hidden">{clients.map((c) => c.name).join(", ")}</span>
         <div class="brands" aria-hidden="true">
           {clients.map((client, i) => (
@@ -192,7 +235,7 @@ const right: WorkTile[] = [
             <button
               type="button"
               class:list={["dot", { "is-active": i === 0 }]}
-              aria-label={`Show ${client.name}`}
+              aria-label={`${t.show} ${client.name}`}
               aria-pressed={i === 0 ? "true" : "false"}
               data-rotator-dot
             ></button>
@@ -204,13 +247,13 @@ const right: WorkTile[] = [
     <div class="bento__col bento__col--right" id="work">
       <div data-card class="tile tile--roles" style="--d: 120ms" data-rotator data-interval="2400">
         <span class="tile__head">
-          <strong class="tile__heading">What I do</strong>
+          <strong class="tile__heading">{t.whatIDo}</strong>
           <span class="dots">
             {roles.map((role, i) => (
               <button
                 type="button"
                 class:list={["dot", { "is-active": i === 0 }]}
-                aria-label={`Show ${role}`}
+                aria-label={`${t.show} ${role}`}
                 aria-pressed={i === 0 ? "true" : "false"}
                 data-rotator-dot
               ></button>
@@ -218,7 +261,7 @@ const right: WorkTile[] = [
           </span>
         </span>
         <p class="roles">
-          <span class="visually-hidden">{roles.slice(0, -1).join(", ")} and {roles.at(-1)}</span>
+          <span class="visually-hidden">{roles.slice(0, -1).join(", ")} {t.and} {roles.at(-1)}</span>
           <span class="roles__window" aria-hidden="true">
             {roles.map((role, i) => (
               <span class:list={["roles__item", { "is-active": i === 0 }]} data-rotator-item>{role}</span>
@@ -228,7 +271,7 @@ const right: WorkTile[] = [
       </div>
 
       {right.map((tile) => (
-        <a data-card class:list={["tile", "tile--work", "tile--project", { "tile--reel": tile.reel }]} href={tile.href} style={`--ratio: ${tile.ratio}; --d: ${tile.delay}ms`}>
+        <a data-card class:list={["tile", "tile--work", "tile--project", { "tile--reel": tile.reel }]} href={link(tile.href)} style={`--ratio: ${tile.ratio}; --d: ${tile.delay}ms`}>
           <img src={tile.image} alt={tile.alt} width="1280" height="1280" loading="eager" decoding="async" />
           {tile.reel && (
             <span class="reel" data-reel aria-hidden="true">
@@ -246,12 +289,12 @@ const right: WorkTile[] = [
         </a>
       ))}
 
-      <div data-card class="tile tile--years" style="--d: 150ms" data-years data-start={careerStart} data-career={JSON.stringify(career)}>
+      <div data-card class="tile tile--years" style="--d: 150ms" data-years data-start={careerStart} data-career={JSON.stringify(career)} data-locale={lang === "pt" ? "pt-BR" : "en"}>
         <div
           class="ruler"
           role="slider"
           tabindex="0"
-          aria-label="Career timeline — drag or use the arrow keys"
+          aria-label={t.timeline}
           aria-valuemin="0"
           aria-valuemax={careerYears.toFixed(1)}
           aria-valuenow={careerYears.toFixed(1)}
@@ -298,7 +341,7 @@ const right: WorkTile[] = [
           </div>
           <div class="years__meta">
             <p class="years__value">
-              <span class="years__number" data-value>{Math.floor(careerYears)}</span><span class="years__unit">yr</span>
+              <span class="years__number" data-value>{Math.floor(careerYears)}</span><span class="years__unit">{t.yearsUnit}</span>
             </p>
             <span class="years__year" data-year>{Math.floor(builtAt)}</span>
           </div>
@@ -1188,6 +1231,8 @@ const right: WorkTile[] = [
     const roleEl = yearsTile.querySelector<HTMLElement>("[data-role]")!;
     const valueEl = yearsTile.querySelector<HTMLElement>("[data-value]")!;
     const yearEl = yearsTile.querySelector<HTMLElement>("[data-year]")!;
+    // Decimal separator of the page language: 12.5 in English, 12,5 in Portuguese.
+    const decimal = yearsTile.dataset.locale === "pt-BR" ? "," : ".";
 
     const today = new Date();
     const now = today.getFullYear() + today.getMonth() / 12 + (today.getDate() - 1) / 365;
@@ -1213,7 +1258,7 @@ const right: WorkTile[] = [
         );
       }
       roleEl.textContent = job.role;
-      valueEl.textContent = atNow ? String(Math.floor(value)) : value.toFixed(1);
+      valueEl.textContent = atNow ? String(Math.floor(value)) : value.toFixed(1).replace(".", decimal);
       yearEl.textContent = String(Math.floor(at));
       ruler.setAttribute("aria-valuenow", value.toFixed(1));
       ruler.setAttribute("aria-valuemax", max.toFixed(1));

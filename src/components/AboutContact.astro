@@ -1,27 +1,34 @@
 ---
 import ContactFooter from "./ContactFooter.astro";
+import { getLang, localize } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const t = localize({
+  heading: { en: "About", pt: "Sobre" },
+  lede: {
+    en: "A brand strategist's own site is the strongest case study he has.",
+    pt: "O site de um estrategista de marca é o case mais forte que ele tem.",
+  },
+  p1: {
+    en: "For the better part of a decade, Filipe Sales has helped founders and teams find the sharpest version of what they're trying to say — then make it look inevitable. Strategy and craft come from the same hand, so the thinking survives contact with the real world.",
+    pt: "Há quase uma década, Filipe Sales ajuda fundadores e times a encontrar a versão mais afiada do que querem dizer — e a fazer isso parecer inevitável. Estratégia e execução saem da mesma mão, então o raciocínio sobrevive ao contato com o mundo real.",
+  },
+  p2: {
+    en: "The work spans identity systems, environmental branding, packaging, digital product, and positioning — but the job is always the same: make a point of view impossible to ignore.",
+    pt: "O trabalho passa por sistemas de identidade, branding de ambientes, embalagem, produto digital e posicionamento — mas a missão é sempre a mesma: tornar um ponto de vista impossível de ignorar.",
+  },
+}, lang);
 ---
 
 <section class="about" id="about">
   <div class="container about__inner">
     <div class="about__heading" data-reveal data-reveal-group="about">
-      <h2>About</h2>
+      <h2>{t.heading}</h2>
     </div>
     <div class="about__copy" data-reveal data-reveal-group="about" data-reveal-delay="120">
-      <p class="about__lede">
-        A brand strategist's own site is the strongest case study he has.
-      </p>
-      <p class="prose">
-        For the better part of a decade, Filipe Sales has helped founders and teams find
-        the sharpest version of what they're trying to say — then make it look inevitable.
-        Strategy and craft come from the same hand, so the thinking survives contact with
-        the real world.
-      </p>
-      <p class="prose">
-        The work spans identity systems, environmental branding, packaging, digital
-        product, and positioning — but the job is always the same: make a point of view
-        impossible to ignore.
-      </p>
+      <p class="about__lede">{t.lede}</p>
+      <p class="prose">{t.p1}</p>
+      <p class="prose">{t.p2}</p>
     </div>
   </div>
 </section>
@@ -43,7 +50,7 @@ import ContactFooter from "./ContactFooter.astro";
 
   .about__heading {
     flex: 1 1 280px;
-    min-width: 260px;
+    min-width: min(260px, 100%);
   }
 
   .about__heading h2 {
@@ -55,7 +62,7 @@ import ContactFooter from "./ContactFooter.astro";
 
   .about__copy {
     flex: 2 1 460px;
-    min-width: 320px;
+    min-width: min(320px, 100%);
   }
 
   .about__lede {

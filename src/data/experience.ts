@@ -1,17 +1,23 @@
+import { localize, type Lang, type Localized } from "../i18n";
+
 export interface ExperienceEntry {
   role: string;
   company: string;
   years: string;
 }
 
-export const experience: ExperienceEntry[] = [
-  { role: "Brand & Design Coordinator", company: "Cortex", years: "Sep 2022 – Present" },
-  { role: "Senior Brand Designer", company: "Cortex", years: "Aug 2020 – Sep 2022" },
-  { role: "Co-founder & Creative Director", company: "Urso Agência", years: "Apr 2014 – Jul 2021" },
-  { role: "Co-founder & Designer", company: "In-Pulsa", years: "Jul 2014 – Jun 2015" },
-  { role: "Art Director", company: "Sótom Comunica", years: "2010 – 2014" },
-  { role: "Co-founder, Visual & Motion Designer", company: "Agência Pitaia", years: "2009" },
-  { role: "Graphic Designer", company: "Agência Aliah", years: "2009" },
-  { role: "Graphic Designer", company: "Rede Estado", years: "2008" },
-  { role: "Graphic Designer", company: "Agência Orion", years: "2007" },
+const entries: { role: Localized; company: string; years: Localized }[] = [
+  { role: { en: "Brand & Design Coordinator", pt: "Coordenador de Branding & Design" }, company: "Cortex", years: { en: "Sep 2022 – Present", pt: "set 2022 – hoje" } },
+  { role: { en: "Senior Brand Designer", pt: "Brand Designer Sênior" }, company: "Cortex", years: { en: "Aug 2020 – Sep 2022", pt: "ago 2020 – set 2022" } },
+  { role: { en: "Co-founder & Creative Director", pt: "Cofundador e Diretor de Criação" }, company: "Urso Agência", years: { en: "Apr 2014 – Jul 2021", pt: "abr 2014 – jul 2021" } },
+  { role: { en: "Co-founder & Designer", pt: "Cofundador e Designer" }, company: "In-Pulsa", years: { en: "Jul 2014 – Jun 2015", pt: "jul 2014 – jun 2015" } },
+  { role: { en: "Art Director", pt: "Diretor de Arte" }, company: "Sótom Comunica", years: { en: "2010 – 2014", pt: "2010 – 2014" } },
+  { role: { en: "Co-founder, Visual & Motion Designer", pt: "Cofundador, Visual e Motion Designer" }, company: "Agência Pitaia", years: { en: "2009", pt: "2009" } },
+  { role: { en: "Graphic Designer", pt: "Designer Gráfico" }, company: "Agência Aliah", years: { en: "2009", pt: "2009" } },
+  { role: { en: "Graphic Designer", pt: "Designer Gráfico" }, company: "Rede Estado", years: { en: "2008", pt: "2008" } },
+  { role: { en: "Graphic Designer", pt: "Designer Gráfico" }, company: "Agência Orion", years: { en: "2007", pt: "2007" } },
 ];
+
+export function getExperience(lang: Lang): ExperienceEntry[] {
+  return localize(entries, lang);
+}

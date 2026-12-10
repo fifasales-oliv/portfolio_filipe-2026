@@ -1,18 +1,43 @@
 ---
-interface Props {
-  base?: string;
-}
+import { getLang, languages, localizePath, stripLang, useTranslations, type Lang } from "../i18n";
 
-const { base = "" } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const home = localizePath("/", lang);
+// The same page in each language, for the EN / PT switch.
+const path = stripLang(Astro.url.pathname);
+const switchLinks = (Object.keys(languages) as Lang[]).map((code) => ({
+  code,
+  href: localizePath(path, code),
+  current: code === lang,
+}));
 ---
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a class="nav__mark" href={`${base}#top`}>FILIPE SALES</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href={`${base}#work`}>Work</a>
-      <a href="/about/">About</a>
-    </nav>
+    <a class="nav__mark" href={`${home}#top`}>FILIPE SALES</a>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label={t.navPrimary}>
+        <a href={`${home}#work`}>{t.navWork}</a>
+        <a href={localizePath("/about/", lang)}>{t.navAbout}</a>
+      </nav>
+      <ul class="nav__lang" aria-label={t.languageLabel}>
+        {switchLinks.map((link) =>
+          link.current ? (
+            <li><span aria-current="true" lang={link.code === "pt" ? "pt-BR" : "en"}>{link.code.toUpperCase()}</span></li>
+          ) : (
+            <li>
+              <a
+                href={link.href}
+                hreflang={link.code === "pt" ? "pt-BR" : "en"}
+                lang={link.code === "pt" ? "pt-BR" : "en"}
+                aria-label={t.switchTo}
+              >{link.code.toUpperCase()}</a>
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
   </div>
 </header>
 
@@ -67,9 +92,56 @@ const { base = "" } = Astro.props;
     color: var(--color-ink);
   }
 
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  /* Language switch: EN / PT, the current one in ink, the other a link */
+  .nav__lang {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 0 0 var(--space-lg);
+    list-style: none;
+    border-left: 1px solid oklch(80% 0.008 86);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .nav__lang li + li::before {
+    content: "/";
+    padding-inline: 0.35em;
+    color: oklch(75% 0.008 86);
+    font-weight: 400;
+  }
+
+  .nav__lang span {
+    color: var(--color-ink);
+  }
+
+  .nav__lang a {
+    display: inline-block;
+    padding: var(--space-2xs) 0;
+    color: var(--color-muted);
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .nav__lang a:hover,
+  .nav__lang a:focus-visible {
+    color: var(--color-ink);
+  }
+
   @media (max-width: 36rem) {
-    .nav__links {
+    .nav__links,
+    .nav__right {
       gap: var(--space-md);
+    }
+
+    .nav__lang {
+      padding-left: var(--space-md);
     }
   }
 </style>

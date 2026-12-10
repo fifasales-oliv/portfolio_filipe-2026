@@ -1,0 +1,32 @@
+---
+// Home page, shared by / (English) and /pt/ (Portuguese).
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import HeroBento from "../components/HeroBento.astro";
+import FooterBento from "../components/FooterBento.astro";
+import { localize, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const meta = localize({
+  title: {
+    en: "Filipe Sales — Brand design & strategy",
+    pt: "Filipe Sales — Design e estratégia de marca",
+  },
+  description: {
+    en: "Filipe Sales builds identity systems, color logic, and brand strategy for teams who'd rather be remembered than be safe.",
+    pt: "Filipe Sales cria sistemas de identidade, lógica de cor e estratégia de marca para times que preferem ser lembrados a jogar no seguro.",
+  },
+}, lang);
+---
+
+<Layout title={meta.title} description={meta.description}>
+  <Nav />
+  <main id="main">
+    <HeroBento />
+  </main>
+  <FooterBento />
+</Layout>

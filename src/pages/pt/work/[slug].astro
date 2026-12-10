@@ -1,0 +1,10 @@
+---
+import ProjectCase from "../../../views/work/ProjectCase.astro";
+import { getCasePaths } from "../../../data/projects";
+
+export function getStaticPaths() {
+  return getCasePaths("pt");
+}
+---
+
+<ProjectCase {...Astro.props} />
