@@ -31,8 +31,7 @@ const switchLinks = (Object.keys(languages) as Lang[]).map((code) => ({
                 href={link.href}
                 hreflang={link.code === "pt" ? "pt-BR" : "en"}
                 lang={link.code === "pt" ? "pt-BR" : "en"}
-                aria-label={t.switchTo}
-              >{link.code.toUpperCase()}</a>
+              >{link.code.toUpperCase()}<span class="visually-hidden"> — {t.switchTo}</span></a>
             </li>
           ),
         )}

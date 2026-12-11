@@ -1,8 +1,3 @@
-@font-face {
-  font-family: "Big Shoulders Display";
-  src: local("Big Shoulders Display");
-}
-
 :root {
   /* Color: Kiln Ember system — cream stage, committed green ember */
   --color-bg: oklch(95.5% 0.009 92);
@@ -89,6 +84,8 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  /* Keeps anchor targets and focused elements clear of the sticky nav (72px tall) */
+  scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -113,6 +110,11 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+/* width/height attributes reserve the space while images load; height follows the real ratio */
+img {
+  height: auto;
 }
 
 a {

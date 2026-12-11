@@ -1,4 +1,5 @@
 ---
+import { imageSize } from "../../lib/image-size";
 // Cortex Rebrand case study, shared by /work/cortex-rebrand/ and /pt/work/cortex-rebrand/.
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
@@ -468,6 +469,7 @@ const pillRows = [
               <img
                 class:list={["cx-fit__mark", { "cx-fit__mark--symbol": tile.symbol }]}
                 src={tile.src}
+                width={imageSize(tile.src).width} height={imageSize(tile.src).height}
                 alt={tile.alt}
                 loading="lazy"
                 decoding="async"
@@ -506,7 +508,7 @@ const pillRows = [
 
           <p class="cx-arch__cap" set:html={t.familyCap} />
           <div class="cx-tree__root">
-            <img src={`${base}/logo/logo-white-green.svg`} alt={t.rootAlt} loading="lazy" decoding="async" />
+            <img src={`${base}/logo/logo-white-green.svg`} width={imageSize(`${base}/logo/logo-white-green.svg`).width} height={imageSize(`${base}/logo/logo-white-green.svg`).height} alt={t.rootAlt} loading="lazy" decoding="async" />
             <span>{t.root}</span>
           </div>
           <div class="cx-tree__stem" aria-hidden="true"></div>
@@ -524,7 +526,7 @@ const pillRows = [
                     data-reveal-group="cx-arch-grid"
                     data-reveal-delay={i * 70}
                   >
-                    <img class="cx-products__logo" src={tile.src} alt={tile.alt} loading="lazy" decoding="async" />
+                    <img class="cx-products__logo" src={tile.src} width={imageSize(tile.src).width} height={imageSize(tile.src).height} alt={tile.alt} loading="lazy" decoding="async" />
                     <span class="cx-products__audience">{tile.audience}</span>
                   </li>
                 ))}
@@ -557,7 +559,7 @@ const pillRows = [
               </header>
 
               <div class="ig-profile">
-                <img class="ig-avatar" src={`${ig}/profile.jpg`} alt={t.avatarAlt} loading="lazy" />
+                <img class="ig-avatar" src={`${ig}/profile.jpg`} width={imageSize(`${ig}/profile.jpg`).width} height={imageSize(`${ig}/profile.jpg`).height} alt={t.avatarAlt} loading="lazy" />
                 <dl class="ig-stats">
                   <div><dt>seguidores</dt><dd>17,2 mil</dd></div>
                   <div><dt>seguindo</dt><dd>668</dd></div>
@@ -573,7 +575,7 @@ const pillRows = [
               <ul class="ig-highlights" aria-label={t.highlights}>
                 {igHighlights.map((h) => (
                   <li>
-                    <img src={h.src} alt="" loading="lazy" />
+                    <img src={h.src} width={imageSize(h.src).width} height={imageSize(h.src).height} alt="" loading="lazy" />
                     <span>{h.label}</span>
                   </li>
                 ))}
@@ -588,7 +590,7 @@ const pillRows = [
               <ul class="ig-grid" aria-label={t.latestPosts}>
                 {igPosts.map((post) => (
                   <li>
-                    <img src={`${ig}/post-${post.n}.jpg`} alt={post.alt} loading="lazy" decoding="async" />
+                    <img src={`${ig}/post-${post.n}.jpg`} width={imageSize(`${ig}/post-${post.n}.jpg`).width} height={imageSize(`${ig}/post-${post.n}.jpg`).height} alt={post.alt} loading="lazy" decoding="async" />
                     {post.pinned ? (
                       <svg class="ig-badge ig-badge--pinned" viewBox="0 0 24 24" aria-label={t.pinned}><path d="M15 3l6 6-3 1-4 4 1 4-2 2-4-4-5 5-1-1 5-5-4-4 2-2 4 1 4-4z" /></svg>
                     ) : post.reel ? (
@@ -641,11 +643,11 @@ const pillRows = [
                   {ad.kind === "feed" ? (
                     <div class="ad-feed">
                       <div class="ad-feed__head">
-                        <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                        <img src={`${ig}/profile.jpg`} width={imageSize(`${ig}/profile.jpg`).width} height={imageSize(`${ig}/profile.jpg`).height} alt="" loading="lazy" />
                         <span><strong>becortex</strong><small>Patrocinado</small></span>
                         <span class="ad-dots" aria-hidden="true">•••</span>
                       </div>
-                      <img class="ad-feed__media" src={ad.src} alt={ad.alt} loading="lazy" decoding="async" />
+                      <img class="ad-feed__media" src={ad.src} width={imageSize(ad.src).width} height={imageSize(ad.src).height} alt={ad.alt} loading="lazy" decoding="async" />
                       <div class="ad-feed__cta"><span>Saiba mais</span><span aria-hidden="true">›</span></div>
                       <div class="ad-feed__actions" aria-hidden="true">
                         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
@@ -660,11 +662,11 @@ const pillRows = [
                       <div class="ad-story__top">
                         <span class="ad-story__bar"><i></i></span>
                         <span class="ad-story__user">
-                          <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                          <img src={`${ig}/profile.jpg`} width={imageSize(`${ig}/profile.jpg`).width} height={imageSize(`${ig}/profile.jpg`).height} alt="" loading="lazy" />
                           <strong>becortex</strong><small>Patrocinado</small>
                         </span>
                       </div>
-                      <img class="ad-story__media" src={ad.src} alt={ad.alt} loading="lazy" decoding="async" />
+                      <img class="ad-story__media" src={ad.src} width={imageSize(ad.src).width} height={imageSize(ad.src).height} alt={ad.alt} loading="lazy" decoding="async" />
                       <div class="ad-story__cta"><span aria-hidden="true">⌃</span>Saiba mais</div>
                     </div>
                   )}
@@ -685,9 +687,9 @@ const pillRows = [
               <div class="ad-browser__layout">
                 <ul class="ad-videos">
                   <li class="ad-video ad-video--sponsored">
-                    <img src={`${cp}/dedicada-wide.jpg`} alt={t.videoAdAlt} loading="lazy" decoding="async" />
+                    <img src={`${cp}/dedicada-wide.jpg`} width={imageSize(`${cp}/dedicada-wide.jpg`).width} height={imageSize(`${cp}/dedicada-wide.jpg`).height} alt={t.videoAdAlt} loading="lazy" decoding="async" />
                     <div class="ad-video__meta">
-                      <img src={`${ig}/profile.jpg`} alt="" loading="lazy" />
+                      <img src={`${ig}/profile.jpg`} width={imageSize(`${ig}/profile.jpg`).width} height={imageSize(`${ig}/profile.jpg`).height} alt="" loading="lazy" />
                       <div>
                         <strong>Dedicada a quem lidera. Potencializada por quem domina crescimento.</strong>
                         <small><b>Patrocinado</b> · Cortex</small>
@@ -708,11 +710,11 @@ const pillRows = [
                 <aside class="ad-side">
                   <div class="ad-banner">
                     <small>Anúncio</small>
-                    <img src={`${cp}/time-square.jpg`} alt={t.displayTimeAlt} loading="lazy" decoding="async" />
+                    <img src={`${cp}/time-square.jpg`} width={imageSize(`${cp}/time-square.jpg`).width} height={imageSize(`${cp}/time-square.jpg`).height} alt={t.displayTimeAlt} loading="lazy" decoding="async" />
                   </div>
                   <div class="ad-banner">
                     <small>Anúncio</small>
-                    <img src={`${cp}/liderando-wide.jpg`} alt={t.displayLeadAlt} loading="lazy" decoding="async" />
+                    <img src={`${cp}/liderando-wide.jpg`} width={imageSize(`${cp}/liderando-wide.jpg`).width} height={imageSize(`${cp}/liderando-wide.jpg`).height} alt={t.displayLeadAlt} loading="lazy" decoding="async" />
                   </div>
                   <span class="ad-ph ad-ph--line"></span>
                   <span class="ad-ph ad-ph--line ad-ph--short"></span>

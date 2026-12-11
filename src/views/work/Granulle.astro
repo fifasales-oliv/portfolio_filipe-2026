@@ -1,4 +1,5 @@
 ---
+import { imageSize } from "../../lib/image-size";
 // Granullê case study, shared by /work/granulle/ and /pt/work/granulle/.
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
@@ -265,6 +266,7 @@ const gallery = localize([
             <img
               class="symbols__g"
               src="/images/work/granulle/symbol/g.svg"
+              width={imageSize("/images/work/granulle/symbol/g.svg").width} height={imageSize("/images/work/granulle/symbol/g.svg").height}
               alt=""
               style={place(gBox)}
             />
@@ -272,6 +274,7 @@ const gallery = localize([
               <img
                 class:list={["symbols__ill", { "is-active": i === 0 }]}
                 src={`/images/work/granulle/symbol/${symbol.name}.png`}
+                width={imageSize(`/images/work/granulle/symbol/${symbol.name}.png`).width} height={imageSize(`/images/work/granulle/symbol/${symbol.name}.png`).height}
                 alt=""
                 loading="lazy"
                 decoding="async"

@@ -123,6 +123,8 @@ const t = localize({
     const img = document.getElementById("lf-lb-img");
     let current = 0;
     let opener = null;
+    // While the lightbox is open, everything else on the page is inert, so Tab stays inside it
+    let inerted = [];
 
     function show(i) {
       current = (i + logos.length) % logos.length;
@@ -143,12 +145,16 @@ const t = localize({
       lb.hidden = false;
       requestAnimationFrame(() => lb.classList.add("is-open"));
       document.documentElement.style.overflow = "hidden";
+      inerted = [...document.body.children].filter((el) => el !== lb && !el.contains(lb) && !el.inert);
+      inerted.forEach((el) => (el.inert = true));
       lb.querySelector("[data-close]").focus();
     }
 
     function close() {
       lb.classList.remove("is-open");
       document.documentElement.style.overflow = "";
+      inerted.forEach((el) => (el.inert = false));
+      inerted = [];
       setTimeout(() => (lb.hidden = true), 350);
       opener?.focus();
     }
@@ -329,7 +335,9 @@ const t = localize({
     color: #fff;
     opacity: 0;
     transform: translateY(6px);
-    transition: all 350ms var(--ease-out-quart);
+    transition:
+      opacity 350ms var(--ease-out-quart),
+      transform 350ms var(--ease-out-quart);
   }
 
   .lf__cap b {
@@ -350,7 +358,11 @@ const t = localize({
   .lf__tile:focus-visible {
     background: var(--c);
     border-color: var(--c);
-    outline: none;
+  }
+
+  .lf__tile:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
   .lf__tile:hover .lf__sym,
@@ -490,6 +502,7 @@ const t = localize({
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
     background: var(--color-bg);
+    overscroll-behavior: contain;
     opacity: 0;
     transition: opacity 350ms var(--ease-out-quart);
   }

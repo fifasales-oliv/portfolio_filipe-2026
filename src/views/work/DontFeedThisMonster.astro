@@ -357,6 +357,8 @@ const gallery = localize([
   .case__hero img {
     display: block;
     width: 100%;
+    /* Fixed crop at any width: the frame is 80vh tall and the photo covers it */
+    height: 80vh;
     max-height: 80vh;
     object-fit: cover;
   }

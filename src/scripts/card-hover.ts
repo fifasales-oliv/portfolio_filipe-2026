@@ -39,9 +39,11 @@ export function initCardHover() {
 
     // Push strength scales with the page width so the feel matches across screen sizes
     const strength = document.documentElement.clientWidth * 2;
-    const from = centre(target);
+    // Read every position before writing any offset, so the browser lays out once, not per card
+    const centres = cards.map(centre);
+    const from = centres[cards.indexOf(target)];
 
-    cards.forEach((card) => {
+    cards.forEach((card, i) => {
       if (card === target) {
         card.classList.add("is-card-hover");
         card.style.setProperty("--card-x", "0px");
@@ -50,7 +52,7 @@ export function initCardHover() {
       }
 
       card.classList.remove("is-card-hover");
-      const to = centre(card);
+      const to = centres[i];
       const dx = to.x - from.x;
       const dy = to.y - from.y;
       const distance = Math.hypot(dx, dy) || 1;
